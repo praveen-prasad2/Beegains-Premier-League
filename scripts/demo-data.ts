@@ -3,10 +3,10 @@
  *
  *   npm run demo         finish the auction with sample prices, then play every
  *                        match ball by ball (league, Semi-final, Final)
- *   npm run demo:clear   undo it: auction back to the start (icon players stay),
+ *   npm run demo:clear   undo it: auction back to the start (captains stay),
  *                        every match back to "upcoming"
  *
- * Teams, players, icon players, fixtures' dates and venues are left alone.
+ * Teams, players, captains, fixtures' dates and venues are left alone.
  * Every ball goes through the same law checks as the scoring console.
  */
 import { AUCTION_STATE_ID, COLLECTIONS, db, fromDocs, mongoClient } from "../lib/db";
@@ -85,7 +85,7 @@ async function main() {
     },
     { upsert: true },
   );
-  console.log(clear ? "Auction reset (icon players kept)." : "Auction completed with sample prices.");
+  console.log(clear ? "Auction reset (captains kept)." : "Auction completed with sample prices.");
 
   // ------------------------------------------------------------ matches
   const blank = (m: Match): Match => ({

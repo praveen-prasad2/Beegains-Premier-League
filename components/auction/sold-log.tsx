@@ -28,7 +28,7 @@ export function SoldLog({ players, teamById }: { players: Player[]; teamById: Ma
                 <span className="min-w-0 flex-1 truncate font-semibold text-white">{p.name}</span>
                 {p.status === "sold" ? (
                   <span className="text-right text-sm text-mist">
-                    {p.acquiredBy === "icon" ? <span className="mr-1 font-bold text-accent">ICON</span> : null}
+                    {p.acquiredBy === "icon" ? <span className="mr-1 font-bold text-accent">CAPTAIN</span> : null}
                     {team?.name ?? "Team"} · <span className="font-bold text-white">{formatMoney(p.soldPrice)}</span>
                   </span>
                 ) : (

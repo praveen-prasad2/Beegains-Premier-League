@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Search, Sparkles } from "lucide-react";
+import { Crown, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
 import { cn, formatMoney, initials, textOn } from "@/lib/utils";
 import type { Player, Team } from "@/types";
@@ -30,7 +30,7 @@ export function PlayersGallery({ players, teams }: { players: Player[]; teams: T
   const chips: { key: Filter; label: string; count: number; color?: string }[] = [
     { key: "all", label: "All", count: players.length },
     ...teams.map((t) => ({ key: t.id, label: t.name, count: players.filter((p) => teamOf(p)?.id === t.id).length, color: t.color })),
-    { key: "icons", label: "Icon players", count: players.filter((p) => p.isIcon).length },
+    { key: "icons", label: "Captains", count: players.filter((p) => p.isIcon).length },
     { key: "unsold", label: "Not in a team yet", count: players.filter((p) => !teamOf(p)).length },
   ];
 
@@ -109,7 +109,7 @@ function PlayerCard({ player, team }: { player: Player; team: Team | null }) {
         ) : null}
         {player.isIcon ? (
           <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
-            <Sparkles className="size-3" aria-hidden /> Icon
+            <Crown className="size-3" aria-hidden /> Captain
           </span>
         ) : null}
       </div>
@@ -118,7 +118,7 @@ function PlayerCard({ player, team }: { player: Player; team: Team | null }) {
         <h3 className="truncate font-heading text-2xl text-white">{player.name}</h3>
         <p className="text-sm text-lilac">{player.role}</p>
         <div className="mt-3 flex items-end justify-between gap-2 text-sm">
-          <span className="truncate font-semibold text-mist">{team ? team.name : player.isIcon ? "Icon player" : "Not in a team yet"}</span>
+          <span className="truncate font-semibold text-mist">{team ? team.name : "Not in a team yet"}</span>
           <span className="shrink-0 text-xs text-lilac">
             {team && player.soldPrice ? formatMoney(player.soldPrice) : player.isIcon ? "" : `Draw ${player.draw}`}
           </span>

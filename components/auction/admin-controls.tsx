@@ -148,7 +148,7 @@ export function AdminControls({
           variant="danger"
           disabled={busy}
           onClick={() => {
-            if (window.confirm("Reset the whole auction? Every sale is undone and all purses are refilled. Icon players stay with their teams.")) {
+            if (window.confirm("Reset the whole auction? Every sale is undone and all purses are refilled. Captains stay with their teams.")) {
               run("reset", resetAuction);
             }
           }}

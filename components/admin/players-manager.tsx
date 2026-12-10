@@ -54,7 +54,7 @@ export function PlayersManager({ players, teams }: { players: Player[]; teams: T
             {players.map((p) => (
               <li key={p.id} className="flex items-center gap-3 rounded-2xl bg-royal p-3">
                 <span className="w-12 shrink-0 text-center text-xs font-bold uppercase text-lilac">
-                  {p.isIcon ? "Icon" : `Draw ${p.draw}`}
+                  {p.isIcon ? "Captain" : `Draw ${p.draw}`}
                 </span>
                 <PlayerAvatar player={p} size="sm" />
                 <div className="min-w-0 flex-1">
@@ -188,7 +188,7 @@ function PlayerForm({
         </div>
         <label className="flex min-h-11 items-center gap-3 self-end text-sm font-semibold text-white">
           <input type="checkbox" className="size-5 accent-[#34d399]" {...register("isIcon")} />
-          Icon player (assigned by spin, not auctioned)
+          Captain (given to a team, not auctioned)
         </label>
         <fieldset className="grid gap-4 rounded-2xl border border-lilac/30 p-4 sm:col-span-2 sm:grid-cols-2">
           <legend className="px-1 text-sm font-semibold text-mist">Team (manual correction)</legend>

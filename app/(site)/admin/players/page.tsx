@@ -6,7 +6,7 @@ export default async function AdminPlayersPage() {
   const [players, teams] = await Promise.all([getPlayers(), getTeams()]);
   return (
     <div>
-      <PageHeader title="Players" description="The auction pool: draws, base prices, photos and icon players. Fix a squad by hand here if needed." />
+      <PageHeader title="Players" description="The auction pool: draws, base prices, photos and captains. Fix a squad by hand here if needed." />
       <PlayersManager players={players} teams={teams} />
     </div>
   );

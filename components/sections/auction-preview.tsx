@@ -62,7 +62,7 @@ export function AuctionPreview({ initial }: { initial: AuctionSnapshot }) {
             <div className="flex items-center gap-5">
               <PlayerAvatar player={current} size="lg" />
               <div className="min-w-0">
-                <p className="text-sm text-lilac">{progress ? `Draw ${progress.draw} of ${progress.totalDraws}` : "Icon player"}</p>
+                <p className="text-sm text-lilac">{progress ? `Draw ${progress.draw} of ${progress.totalDraws}` : "Captain"}</p>
                 <p className="truncate font-heading text-4xl text-white">{current.name}</p>
                 <p className="text-mist">{current.role} · Base {formatMoney(current.basePrice)}</p>
                 <p className="mt-3 flex flex-wrap items-center gap-2 text-lg">

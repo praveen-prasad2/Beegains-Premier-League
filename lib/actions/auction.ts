@@ -302,7 +302,7 @@ export async function setAuctionRules(input: { onePerDraw: boolean }) {
   });
 }
 
-/** Wipe all auction results: every auctioned player pending, bid log cleared. Icon players stay with their teams. */
+/** Wipe all auction results: every auctioned player pending, bid log cleared. Captains stay with their teams. */
 export async function resetAuction() {
   return run(async () => {
     await requireAdmin();
@@ -327,6 +327,6 @@ export async function resetAuction() {
         session,
       );
     });
-    return "Auction reset. Icon players stay with their teams.";
+    return "Auction reset. Captains stay with their teams.";
   });
 }

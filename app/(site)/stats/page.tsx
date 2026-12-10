@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SectionHeading } from "@/components/layout/section-heading";
 import { TeamChip } from "@/components/match/team-chip";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Table, Td, Th } from "@/components/ui/table";
+import { StatsTable } from "@/components/sections/stats-table";
 import { getMatches, getPlayers, getTeams } from "@/lib/data";
-import { average, computePlayerStats, economy, strikeRate, type PlayerStats } from "@/lib/ratings";
+import { computePlayerStats, economy, strikeRate, type PlayerStats } from "@/lib/ratings";
 
 export const metadata: Metadata = { title: "Player Stats & Ratings" };
 export const dynamic = "force-dynamic";
@@ -56,69 +56,12 @@ export default async function StatsPage() {
             <Leader title="Top rated (MVP)" rows={stats.slice(0, 5)} value={(s) => s.rating.toFixed(1)} />
           </div>
 
-          <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
-            <Table>
-              <caption className="sr-only">All player stats and ratings</caption>
-              <thead className="bg-violet text-white">
-                <tr>
-                  <Th>Player</Th>
-                  <Th className="text-right"><abbr title="MVP rating: batting + bowling + fielding + impact">MVP</abbr></Th>
-                  <Th className="text-right"><abbr title="Batting points">Bat</abbr></Th>
-                  <Th className="text-right"><abbr title="Bowling points">Bowl</abbr></Th>
-                  <Th className="text-right"><abbr title="Fielding points">Field</abbr></Th>
-                  <Th className="text-right"><abbr title="Match impact points">Impact</abbr></Th>
-                  <Th className="text-right"><abbr title="Player of the match awards">PoM</abbr></Th>
-                  <Th className="text-right"><abbr title="Matches">M</abbr></Th>
-                  <Th className="text-right">Runs</Th>
-                  <Th className="text-right"><abbr title="Balls faced">B</abbr></Th>
-                  <Th className="text-right"><abbr title="Strike rate">SR</abbr></Th>
-                  <Th className="text-right"><abbr title="Average">Avg</abbr></Th>
-                  <Th className="text-right"><abbr title="Highest score">HS</abbr></Th>
-                  <Th className="text-right">4s</Th>
-                  <Th className="text-right">6s</Th>
-                  <Th className="text-right"><abbr title="Wickets">W</abbr></Th>
-                  <Th className="text-right"><abbr title="Overs">O</abbr></Th>
-                  <Th className="text-right"><abbr title="Economy">Econ</abbr></Th>
-                  <Th className="text-right">Best</Th>
-                  <Th className="text-right"><abbr title="Catches">Ct</abbr></Th>
-                </tr>
-              </thead>
-              <tbody>
-                {stats.map((s) => {
-                  const t = teamOf(s.name);
-                  return (
-                    <tr key={s.name} className="border-t border-ink/10">
-                      <Td>
-                        <span className="flex items-center gap-2 whitespace-nowrap font-semibold">
-                          <TeamChip initial={t?.initial ?? "?"} color={t?.color} logo={t?.logo} size="sm" />
-                          {s.name}
-                        </span>
-                      </Td>
-                      <Td className="text-right font-extrabold">{s.rating.toFixed(1)}</Td>
-                      <Td className="text-right">{s.batting.toFixed(1)}</Td>
-                      <Td className="text-right">{s.bowling.toFixed(1)}</Td>
-                      <Td className="text-right">{s.fielding.toFixed(1)}</Td>
-                      <Td className="text-right">{s.impact.toFixed(1)}</Td>
-                      <Td className="text-right">{s.playerOfMatch || "–"}</Td>
-                      <Td className="text-right">{s.matches}</Td>
-                      <Td className="text-right font-bold">{s.runs}</Td>
-                      <Td className="text-right">{s.balls}</Td>
-                      <Td className="text-right">{s.balls ? strikeRate(s).toFixed(1) : "–"}</Td>
-                      <Td className="text-right">{s.innings ? average(s).toFixed(1) : "–"}</Td>
-                      <Td className="text-right">{s.innings ? s.highScore : "–"}</Td>
-                      <Td className="text-right">{s.fours}</Td>
-                      <Td className="text-right">{s.sixes}</Td>
-                      <Td className="text-right font-bold">{s.wickets}</Td>
-                      <Td className="text-right">{s.ballsBowled ? `${Math.floor(s.ballsBowled / 6)}.${s.ballsBowled % 6}` : "–"}</Td>
-                      <Td className="text-right">{s.ballsBowled ? economy(s).toFixed(2) : "–"}</Td>
-                      <Td className="text-right">{s.best ? `${s.best.wickets}/${s.best.runs}` : "–"}</Td>
-                      <Td className="text-right">{s.catches}</Td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </Table>
-          </div>
+          <StatsTable
+            rows={stats.map((s) => {
+              const t = teamOf(s.name);
+              return { ...s, team: t ? { initial: t.initial, color: t.color, logo: t.logo ?? null } : null };
+            })}
+          />
         </div>
       )}
 

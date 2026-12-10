@@ -34,13 +34,13 @@ npm run seed:reset    # the same, and also clears the bid log
 This loads:
 
 - **Teams:** Super Kings, Knight Riders and Royal Challengers (logos in `public/teams/`), each with a purse of ₹1,00,000.
-- **Icon players:** Ansar, Ajmal and Safvan. `npm run seed` gives each team one of them at random (`crypto.randomInt`) and prints who went where. They are not auctioned.
+- **Captains:** Ansar, Ajmal and Safvan. `npm run seed` makes one of them captain of each team at random (`crypto.randomInt`) and prints who went where. They are not auctioned.
 - **Auction players:** the 24 other players in 8 draws of 3, in the order of the player list. Base price is ₹5,000 and the increment is ₹500.
 - **Fixtures:** Match 1–3, the Semi-final (2nd v 3rd) and the Final (1st v Semi-final winner), 6 overs each, with a maximum of 2 overs per bowler. All on Thursday, 17 December at Strikers Mud Court (no times shown).
 
-Re-running the seed resets auction results and draws the icon players again.
+Re-running the seed resets auction results and draws the captains again.
 
-**Demo data (for checking the site):** `npm run demo` finishes the auction with sample prices and plays every match ball by ball (league, Semi-final, Final), so the points table, stats and scorecards fill up. `npm run demo:clear` undoes it: the auction goes back to the start (icon players stay) and every match back to upcoming. Run `demo:clear` before match day.
+**Demo data (for checking the site):** `npm run demo` finishes the auction with sample prices and plays every match ball by ball (league, Semi-final, Final), so the points table, stats and scorecards fill up. `npm run demo:clear` undoes it: the auction goes back to the start (captains stay) and every match back to upcoming. Run `demo:clear` before match day.
 
 ## 3. Sign in
 
@@ -93,13 +93,13 @@ Note: `npm run seed` overwrites teams, players, fixtures and the auction state. 
 
 **Anyone can watch `/auction`. Only the admin can bid**: the auctioneer enters each team's bids as they are called from the floor.
 
-### 1. Icon players (before the auction)
+### 1. Captains (before the auction)
 
-There is no icon draw on auction day. Each team already has its icon player, assigned at random by `npm run seed`, and the auction page shows them in an **Icon players** strip. Re-running the seed draws them again. **Reset auction** leaves the icons with their teams. To move one by hand, use **Admin → Players**.
+There is no draw for captains on auction day. Each team already has its captain, assigned at random by `npm run seed`, and the auction page shows them in a **Captains** strip. Re-running the seed draws them again. **Reset auction** leaves the captains with their teams. To move one by hand, use **Admin → Players**.
 
 ### 2. Draws
 
-The 24 players are in 8 draws of 3. The auction runs draw by draw, and within a draw the next player is picked at random. With **One player per team per draw** on (the default), a team that has bought a player in the current draw can't bid again until the next draw. That way each of the 3 teams ends up with one player from every draw: 1 icon + 8 = 9 players.
+The 24 players are in 8 draws of 3. The auction runs draw by draw, and within a draw the next player is picked at random. With **One player per team per draw** on (the default), a team that has bought a player in the current draw can't bid again until the next draw. That way each of the 3 teams ends up with one player from every draw: 1 captain + 8 = 9 players.
 
 ### 3. Bidding
 
@@ -114,7 +114,7 @@ Every rule is enforced on the server inside a MongoDB transaction (`lib/actions/
 - **Undo last bid** restores the previous bid. The bid stays in the `bids` log, marked `undone`.
 - **Pause/Resume**, plus an optional **countdown timer** (default 10 s) that resets on every bid. When it reaches zero, the admin still decides whether to hammer; nothing is sold automatically.
 - On **Admin → Run auction** you can also change the increment and auction rules, put unsold players back in the queue, and reset the whole auction.
-- **Manual corrections:** in **Admin → Players** you can assign any player to a team at a price, or change their draw or icon status.
+- **Manual corrections:** in **Admin → Players** you can assign any player to a team at a price, or change their draw or captain status.
 - When no players are left, the room shows **Auction complete** with the final squads.
 
 ## Live scoring

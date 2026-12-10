@@ -21,12 +21,12 @@ const MAX_OVERS_PER_BOWLER = 2;
 
 // Ids stay team-a/b/c so fixtures keep pointing at the same teams.
 const teams = [
-  { id: "team-a", name: "Super Kings", slug: "super-kings", initial: "SK", color: "#FDB913", logo: "/teams/super-kings.webp", captain: "[Captain A]" },
-  { id: "team-b", name: "Knight Riders", slug: "knight-riders", initial: "KR", color: "#3A225D", logo: "/teams/knight-riders.webp", captain: "[Captain B]" },
-  { id: "team-c", name: "Royal Challengers", slug: "royal-challengers", initial: "RC", color: "#D71920", logo: "/teams/royal-challengers.webp", captain: "[Captain C]" },
+  { id: "team-a", name: "Super Kings", slug: "super-kings", initial: "SK", color: "#FDB913", logo: "/teams/super-kings.webp" },
+  { id: "team-b", name: "Knight Riders", slug: "knight-riders", initial: "KR", color: "#3A225D", logo: "/teams/knight-riders.webp" },
+  { id: "team-c", name: "Royal Challengers", slug: "royal-challengers", initial: "RC", color: "#D71920", logo: "/teams/royal-challengers.webp" },
 ];
 
-/** Icon players: not auctioned. Each team gets one at random every time the seed runs. */
+/** Captains: not auctioned. Each team gets one at random every time the seed runs. */
 const ICONS = ["Ansar", "Ajmal", "Safvan"];
 
 /** Fisher-Yates shuffle with a cryptographically secure source. */
@@ -129,7 +129,7 @@ async function main() {
 
   await upsert(
     COLLECTIONS.teams,
-    teams.map((t) => ({ ...t, ownerUid: null, ownerEmail: null, purse: PURSE, spent: 0, playerIds: players.filter((p) => p.soldToTeamId === t.id).map((p) => p.id) })),
+    teams.map((t) => ({ ...t, captain: [...iconTeam].find(([, id]) => id === t.id)![0], ownerUid: null, ownerEmail: null, purse: PURSE, spent: 0, playerIds: players.filter((p) => p.soldToTeamId === t.id).map((p) => p.id) })),
   );
   // Replace the whole player pool (removes old placeholder players).
   await d.collection<Doc>(COLLECTIONS.players).deleteMany({ _id: { $nin: players.map((p) => p.id) } });
@@ -147,7 +147,7 @@ async function main() {
   await d.collection(COLLECTIONS.teams).createIndex({ slug: 1 }, { unique: true });
   await d.collection(COLLECTIONS.players).createIndex({ status: 1 });
 
-  for (const t of teams) console.log(`Icon player: ${[...iconTeam].find(([, id]) => id === t.id)![0]} -> ${t.name}`);
+  for (const t of teams) console.log(`Captain: ${[...iconTeam].find(([, id]) => id === t.id)![0]} -> ${t.name}`);
   console.log(`Seeded ${teams.length} teams, ${players.length} players, ${matches.length} fixtures and the auction state.`);
   console.log("Next: sign in at /login with ADMIN_EMAIL / ADMIN_PASSWORD.");
 }
