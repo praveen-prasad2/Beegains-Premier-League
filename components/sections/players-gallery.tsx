@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Crown, Search } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
-import { cn, formatMoney, initials, textOn } from "@/lib/utils";
+import { cn, formatMoney, initials, isTeamCaptain, textOn } from "@/lib/utils";
 import type { Player, Team } from "@/types";
 
 type Filter = "all" | "icons" | "unsold" | string; // string = team id
@@ -14,14 +14,15 @@ export function PlayersGallery({ players, teams }: { players: Player[]; teams: T
   const [query, setQuery] = useState("");
   const teamById = useMemo(() => new Map(teams.map((t) => [t.id, t])), [teams]);
   const teamOf = (p: Player) => (p.status === "sold" && p.soldToTeamId ? teamById.get(p.soldToTeamId) ?? null : null);
+  const isCaptain = (p: Player) => isTeamCaptain(p, teamOf(p));
 
   const sorted = useMemo(
-    () => [...players].sort((a, b) => Number(b.isIcon) - Number(a.isIcon) || a.draw - b.draw || a.order - b.order),
-    [players],
+    () => [...players].sort((a, b) => Number(isCaptain(b)) - Number(isCaptain(a)) || a.draw - b.draw || a.order - b.order),
+    [players, teamById],
   );
   const shown = sorted.filter((p) => {
     if (query && !p.name.toLowerCase().includes(query.trim().toLowerCase())) return false;
-    if (filter === "icons") return p.isIcon;
+    if (filter === "icons") return isCaptain(p);
     if (filter === "unsold") return !teamOf(p);
     if (filter !== "all") return teamOf(p)?.id === filter;
     return true;
@@ -30,7 +31,7 @@ export function PlayersGallery({ players, teams }: { players: Player[]; teams: T
   const chips: { key: Filter; label: string; count: number; color?: string }[] = [
     { key: "all", label: "All", count: players.length },
     ...teams.map((t) => ({ key: t.id, label: t.name, count: players.filter((p) => teamOf(p)?.id === t.id).length, color: t.color })),
-    { key: "icons", label: "Captains", count: players.filter((p) => p.isIcon).length },
+    { key: "icons", label: "Captains", count: players.filter(isCaptain).length },
     { key: "unsold", label: "Not in a team yet", count: players.filter((p) => !teamOf(p)).length },
   ];
 
@@ -107,7 +108,7 @@ function PlayerCard({ player, team }: { player: Player; team: Team | null }) {
           // eslint-disable-next-line @next/next/no-img-element -- small static logo
           <img src={team.logo} alt="" aria-hidden className="absolute bottom-2 right-2 size-12 object-contain drop-shadow-lg" />
         ) : null}
-        {player.isIcon ? (
+        {isTeamCaptain(player, team) ? (
           <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-accent px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-ink">
             <Crown className="size-3" aria-hidden /> Captain
           </span>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Crown } from "lucide-react";
 import { PlayerAvatar } from "@/components/auction/player-avatar";
+import { TeamListDownload } from "@/components/sections/team-list-download";
 import { EmptyState } from "@/components/ui/empty-state";
 import { purseLeft } from "@/lib/auction";
 import { getPlayers, getTeamBySlug } from "@/lib/data";
@@ -65,7 +66,10 @@ export default async function TeamPage({ params }: Props) {
           ))}
         </dl>
 
-        <h2 className="mb-4 font-heading text-4xl text-white">Squad</h2>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="font-heading text-4xl text-white">Squad</h2>
+          {squad.length ? <TeamListDownload teams={[team]} players={players} label="Download squad" /> : null}
+        </div>
         {squad.length ? (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {squad.map((p) => (

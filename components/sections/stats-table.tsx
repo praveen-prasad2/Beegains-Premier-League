@@ -56,6 +56,7 @@ const COLUMNS: Column[] = [
     show: (s) => (s.best ? `${s.best.wickets}/${s.best.runs}` : "–"),
   },
   { key: "maidens", label: "Md", title: "Maiden overs", value: (s) => s.maidens, show: (s) => String(s.maidens) },
+  { key: "fieldingDismissals", label: "C+RO", title: "Catches and run outs", value: (s) => s.catches + s.runOuts, show: (s) => String(s.catches + s.runOuts), bold: true },
   { key: "catches", label: "Ct", title: "Catches", value: (s) => s.catches, show: (s) => String(s.catches) },
   { key: "stumpings", label: "St", title: "Stumpings", value: (s) => s.stumpings, show: (s) => String(s.stumpings) },
   { key: "runOuts", label: "RO", title: "Run outs", value: (s) => s.runOuts, show: (s) => String(s.runOuts) },

@@ -1,5 +1,6 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import type { Player, Team } from "@/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -48,4 +49,11 @@ function luminance(hex: string): number {
 export function textOn(hex: string | null | undefined): string {
   if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return "#ffffff";
   return 1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#ffffff" : "#0b1324";
+}
+
+/** The team's captain is whoever its Captain field names (Admin -> Teams); with none set, its icon player. */
+export function isTeamCaptain(player: Player, team: Team | null | undefined): boolean {
+  if (!team) return false;
+  const captain = team.captain?.trim().toLowerCase();
+  return captain ? player.name.trim().toLowerCase() === captain : player.isIcon;
 }

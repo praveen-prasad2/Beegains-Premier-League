@@ -1,14 +1,16 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { TeamListDownload } from "@/components/sections/team-list-download";
 import { EmptyState } from "@/components/ui/empty-state";
-import type { Team } from "@/types";
+import type { Player, Team } from "@/types";
 
-export function TeamsGrid({ teams }: { teams: Team[] }) {
+/** Team cards. With `players`, each card gets a button to download that team's squad as an image. */
+export function TeamsGrid({ teams, players }: { teams: Team[]; players?: Player[] }) {
   if (teams.length === 0) return <EmptyState>Teams will be announced soon.</EmptyState>;
   return (
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {teams.map((team) => (
-        <li key={team.id}>
+        <li key={team.id} className="relative">
           <Link
             href={`/teams/${team.slug}`}
             className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-royal transition-transform hover:-translate-y-1"
@@ -36,6 +38,15 @@ export function TeamsGrid({ teams }: { teams: Team[] }) {
               </span>
             </div>
           </Link>
+          {players ? (
+            <TeamListDownload
+              teams={[team]}
+              players={players}
+              label={`Download ${team.name} squad`}
+              compact
+              className="absolute left-3 top-3"
+            />
+          ) : null}
         </li>
       ))}
     </ul>

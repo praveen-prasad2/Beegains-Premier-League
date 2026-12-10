@@ -20,7 +20,28 @@ export default async function StatsPage() {
   const topRuns = [...stats].filter((s) => s.runs > 0).sort((a, b) => b.runs - a.runs || strikeRate(b) - strikeRate(a)).slice(0, 5);
   const topWickets = [...stats].filter((s) => s.wickets > 0).sort((a, b) => b.wickets - a.wickets || economy(a) - economy(b)).slice(0, 5);
 
-  const Leader = ({ title, rows, value }: { title: string; rows: PlayerStats[]; value: (s: PlayerStats) => string }) => (
+  // Best fielder: catches + run outs, then fielding points (a run out is worth more than a catch).
+  const fieldingDismissals = (s: PlayerStats) => s.catches + s.runOuts;
+  const topFielders = [...stats]
+    .filter((s) => fieldingDismissals(s) > 0)
+    .sort((a, b) => fieldingDismissals(b) - fieldingDismissals(a) || b.fielding - a.fielding || a.name.localeCompare(b.name))
+    .slice(0, 5);
+  const fieldingDetail = (s: PlayerStats) =>
+    [s.catches ? `${s.catches} ${s.catches === 1 ? "catch" : "catches"}` : "", s.runOuts ? `${s.runOuts} run out${s.runOuts === 1 ? "" : "s"}` : ""]
+      .filter(Boolean)
+      .join(" · ");
+
+  const Leader = ({
+    title,
+    rows,
+    value,
+    detail,
+  }: {
+    title: string;
+    rows: PlayerStats[];
+    value: (s: PlayerStats) => string;
+    detail?: (s: PlayerStats) => string;
+  }) => (
     <section className="rounded-[var(--radius-card)] bg-royal p-5">
       <h2 className="font-display text-xl font-extrabold uppercase italic text-white">{title}</h2>
       {rows.length ? (
@@ -31,7 +52,10 @@ export default async function StatsPage() {
               <li key={s.name} className="flex items-center gap-3 rounded-xl bg-ink/50 px-3 py-2">
                 <span className="w-5 text-sm font-bold text-lilac">{i + 1}</span>
                 <TeamChip initial={t?.initial ?? "?"} color={t?.color} logo={t?.logo} size="sm" />
-                <span className="flex-1 truncate font-semibold text-white">{s.name}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold text-white">{s.name}</span>
+                  {detail ? <span className="block truncate text-xs text-lilac">{detail(s)}</span> : null}
+                </span>
                 <span className="font-heading text-2xl text-accent">{value(s)}</span>
               </li>
             );
@@ -50,9 +74,10 @@ export default async function StatsPage() {
         <EmptyState>Stats appear once the first match is played.</EmptyState>
       ) : (
         <div className="space-y-8">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             <Leader title="Most runs" rows={topRuns} value={(s) => String(s.runs)} />
             <Leader title="Most wickets" rows={topWickets} value={(s) => String(s.wickets)} />
+            <Leader title="Best fielder" rows={topFielders} value={(s) => String(fieldingDismissals(s))} detail={fieldingDetail} />
             <Leader title="Top rated (MVP)" rows={stats.slice(0, 5)} value={(s) => s.rating.toFixed(1)} />
           </div>
 

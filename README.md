@@ -136,12 +136,14 @@ The match stores only the raw ball events. Scorecards, the ball-by-ball feed, th
 
 **Playoffs:** 1st in the table goes straight to the Final. 2nd and 3rd play the Semi-final, and its winner meets 1st in the Final. The teams fill in automatically: when the last league match is completed (or marked no result), and again when the Semi-final finishes. If the Semi-final is tied or has no result, 2nd goes through. A playoff that has already started is never changed, and the admin can still set teams by hand in **Admin → Fixtures**.
 
-**Player ratings (`/stats`):** fantasy-style points from every completed and live match (`lib/ratings.ts`):
+**Player ratings (`/stats`):** MVP rating = Batting + Bowling + Fielding + Match impact, worked out from every completed and live match (`lib/ratings.ts`, which documents every value). One point is worth about 10 runs.
 
-- Batting: 1 per run, +1 per four, +2 per six, +8 at 25 runs or +16 at 50, −2 for a duck, and a strike-rate bonus or penalty (from 6 balls faced).
-- Bowling: 25 per wicket, +8 per bowled or LBW, +12 per maiden, +8 for 2 wickets or +16 for 3, and an economy bonus or penalty (from 1 over bowled).
+- Batting: 1 per 10 runs, plus strike rate against the team's rate, share of the team total, and runs made under pressure.
+- Bowling: each wicket is worth a value based on the batter's position and runs made, plus multiple wickets, maidens, partnerships broken, and economy against the match's run rate.
+- Fielding: 20% of the wicket value for a catch or stumping; the full value for a run out.
+- Match impact: a share of the points for the winning side (more in a close finish), the winning runs, the last wicket, and player of the match.
 
-The `/stats` page lists the exact values, along with strike rate, average and economy.
+The `/stats` page explains the rules and can sort the table by any column.
 
 ## Live score screen (`/live`)
 

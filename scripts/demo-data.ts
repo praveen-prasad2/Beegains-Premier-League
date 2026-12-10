@@ -170,7 +170,7 @@ function simulateInnings(m: Match, batTeam: string, bowlTeam: string, batters: s
     else if (roll < 0.045) ball = { ...base, runs: pick([0, 1, 4]), extra: "nb", extraRuns: 1 };
     else if (roll < 0.06) ball = { ...base, runs: 0, extra: pick(["b", "lb"] as const), extraRuns: pick([1, 1, 2, 4]) };
     else if (roll < 0.165 && !free) {
-      const kind: WicketKind = pick(["bowled", "caught", "caught", "caught", "lbw", "run out", "stumped"]);
+      const kind: WicketKind = pick(["bowled", "caught", "caught", "caught", "bowled", "run out", "stumped"]);
       const fielder = kind === "caught" ? pick(fielders.length ? fielders : ["Fielder"]) : kind === "stumped" ? keeper : kind === "run out" ? pick(fielders.length ? fielders : ["Fielder"]) : undefined;
       const outName = kind === "run out" && rand() < 0.3 ? nonStriker : striker;
       ball = { ...base, runs: kind === "run out" ? pick([0, 1]) : 0, extra: null, extraRuns: 0, wicket: { kind, playerOut: outName, ...(fielder ? { fielder } : {}) } };

@@ -85,7 +85,6 @@ export type ExtraType = "wd" | "nb" | "b" | "lb";
 export type WicketKind =
   | "bowled"
   | "caught"
-  | "lbw"
   | "run out"
   | "stumped"
   | "hit wicket"
@@ -93,7 +92,6 @@ export type WicketKind =
 export const WICKET_KINDS: WicketKind[] = [
   "bowled",
   "caught",
-  "lbw",
   "run out",
   "stumped",
   "hit wicket",

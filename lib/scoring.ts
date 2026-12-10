@@ -57,8 +57,6 @@ export function dismissalText(w: NonNullable<BallEvent["wicket"]>, bowler: strin
       return `b ${bowler}`;
     case "caught":
       return w.fielder && w.fielder !== bowler ? `c ${w.fielder} b ${bowler}` : `c & b ${bowler}`;
-    case "lbw":
-      return `lbw b ${bowler}`;
     case "stumped":
       return w.fielder ? `st ${w.fielder} b ${bowler}` : `st b ${bowler}`;
     case "hit wicket":

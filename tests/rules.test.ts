@@ -59,7 +59,7 @@ describe("dismissal laws", () => {
     expect(validateBall(rules, inn([]), next({ extra: "wd", extraRuns: 1, wicket: bowled }))).toMatch(/Off a wide/);
     expect(validateBall(rules, inn([]), next({ extra: "wd", extraRuns: 1, wicket: { kind: "stumped", playerOut: "A" } }))).toBeNull();
     expect(validateBall(rules, inn([]), next({ extra: "nb", extraRuns: 1, wicket: { kind: "caught", playerOut: "A" } }))).toMatch(/no-ball/);
-    expect(validateBall(rules, inn([]), next({ extra: "lb", extraRuns: 1, wicket: { kind: "lbw", playerOut: "A" } }))).toMatch(/leg-bye/);
+    expect(validateBall(rules, inn([]), next({ extra: "lb", extraRuns: 1, wicket: bowled }))).toMatch(/leg-bye/);
   });
 
   it("only the striker can be bowled; out batters can't bat", () => {
