@@ -30,7 +30,7 @@ export type PlayerInput = z.infer<typeof playerSchema>;
 export const fixtureSchema = z.object({
   matchNo: z.number({ invalid_type_error: "Enter a number" }).int().min(1),
   label: z.string().trim().min(1).max(40),
-  stage: z.enum(["league", "final"]),
+  stage: z.enum(["league", "semi", "final"]),
   date: z.string().trim().max(40),
   time: z.string().trim().max(20),
   venue: z.string().trim().max(80),

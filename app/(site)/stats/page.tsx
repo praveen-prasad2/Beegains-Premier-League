@@ -53,7 +53,7 @@ export default async function StatsPage() {
           <div className="grid gap-5 md:grid-cols-3">
             <Leader title="Most runs" rows={topRuns} value={(s) => String(s.runs)} />
             <Leader title="Most wickets" rows={topWickets} value={(s) => String(s.wickets)} />
-            <Leader title="Top rated (MVP)" rows={stats.slice(0, 5)} value={(s) => String(s.rating)} />
+            <Leader title="Top rated (MVP)" rows={stats.slice(0, 5)} value={(s) => s.rating.toFixed(1)} />
           </div>
 
           <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
@@ -62,7 +62,12 @@ export default async function StatsPage() {
               <thead className="bg-violet text-white">
                 <tr>
                   <Th>Player</Th>
-                  <Th className="text-right"><abbr title="Rating points">Rating</abbr></Th>
+                  <Th className="text-right"><abbr title="MVP rating: batting + bowling + fielding + impact">MVP</abbr></Th>
+                  <Th className="text-right"><abbr title="Batting points">Bat</abbr></Th>
+                  <Th className="text-right"><abbr title="Bowling points">Bowl</abbr></Th>
+                  <Th className="text-right"><abbr title="Fielding points">Field</abbr></Th>
+                  <Th className="text-right"><abbr title="Match impact points">Impact</abbr></Th>
+                  <Th className="text-right"><abbr title="Player of the match awards">PoM</abbr></Th>
                   <Th className="text-right"><abbr title="Matches">M</abbr></Th>
                   <Th className="text-right">Runs</Th>
                   <Th className="text-right"><abbr title="Balls faced">B</abbr></Th>
@@ -89,7 +94,12 @@ export default async function StatsPage() {
                           {s.name}
                         </span>
                       </Td>
-                      <Td className="text-right font-extrabold">{s.rating}</Td>
+                      <Td className="text-right font-extrabold">{s.rating.toFixed(1)}</Td>
+                      <Td className="text-right">{s.batting.toFixed(1)}</Td>
+                      <Td className="text-right">{s.bowling.toFixed(1)}</Td>
+                      <Td className="text-right">{s.fielding.toFixed(1)}</Td>
+                      <Td className="text-right">{s.impact.toFixed(1)}</Td>
+                      <Td className="text-right">{s.playerOfMatch || "–"}</Td>
                       <Td className="text-right">{s.matches}</Td>
                       <Td className="text-right font-bold">{s.runs}</Td>
                       <Td className="text-right">{s.balls}</Td>
@@ -114,10 +124,38 @@ export default async function StatsPage() {
 
       <details className="mt-8 max-w-3xl rounded-2xl bg-royal p-5 text-mist">
         <summary className="min-h-11 cursor-pointer font-semibold text-white">How ratings are calculated</summary>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-          <li>Batting: 1 per run, +1 per four, +2 per six, +8 for 25 runs, +16 for 50, −2 for a duck. Strike rate (min 6 balls): 200+ +6, 150–199 +4, under 100 −4.</li>
-          <li>Bowling: 25 per wicket (not run outs), +8 if bowled or lbw, +8 for 2 wickets, +16 for 3+, +12 per maiden. Economy (min 1 over): under 6 +6, 6–7.99 +4, 12+ −4.</li>
-          <li>Fielding: 8 per catch, 12 per stumping, 6 per run out. Playing: 4 per match.</li>
+        <p className="mt-3 text-sm">
+          <strong className="text-white">MVP rating = Batting + Bowling + Fielding + Match impact.</strong> One point is worth
+          about 10 runs.
+        </p>
+        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
+          <li>
+            <strong className="text-white">Batting:</strong> 1 point per 10 runs. Plus: runs scored above (or below) the
+            team&apos;s own scoring rate from the same balls, 1 point per 10; +0.4 for every 10% of the team total; and extra
+            for runs made under pressure.
+          </li>
+          <li>
+            <strong className="text-white">Bowling:</strong> each wicket earns its wicket value. +1 for 2 wickets in a match,
+            +2 for 3, +3 for 4 or more. +1.5 per maiden. +0.5 per 10 runs of a 20+ partnership broken. Economy: 1 point per 5
+            runs saved against the match&apos;s scoring rate (lost if expensive).
+          </li>
+          <li>
+            <strong className="text-white">Wicket value:</strong> openers 2.5, positions 3–4 2, 5–6 1.5, 7 onwards 1, plus 0.5
+            per 10 runs the batter had made (up to 50).
+          </li>
+          <li>
+            <strong className="text-white">Fielding:</strong> a catch or stumping earns 20% of the wicket value; a run out
+            earns the full wicket value.
+          </li>
+          <li>
+            <strong className="text-white">Match impact:</strong> the winning side gets +25% of their batting, bowling and
+            fielding points (+50% in a close finish: 10 runs or fewer, or won in the last over). +1 for the winning runs, +1
+            for the last wicket that wins the match, +1 for the player of the match.
+          </li>
+          <li>
+            <strong className="text-white">Pressure:</strong> rises by 0.1 for each wicket down (up to 0.5) and, in a chase,
+            as the required rate climbs above 8 an over (up to 0.5).
+          </li>
         </ul>
       </details>
     </div>

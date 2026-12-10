@@ -4,6 +4,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Table, Td, Th } from "@/components/ui/table";
 import { formatNrr, type PointsRow } from "@/lib/points";
 
+/** Playoff spot by table position: 1st straight to the Final, 2nd and 3rd to the Semi-final. */
+const QUALIFY = ["Final", "Semi-final", "Semi-final"];
+
 export function PointsTableView({ rows, caption }: { rows: PointsRow[]; caption?: string }) {
   if (rows.length === 0) return <EmptyState>No teams yet.</EmptyState>;
   return (
@@ -33,6 +36,11 @@ export function PointsTableView({ rows, caption }: { rows: PointsRow[]; caption?
                 >
                   <TeamChip initial={row.team.initial} color={row.team.color} logo={row.team.logo} size="sm" />
                   <span className="whitespace-nowrap">{row.team.name}</span>
+                  {QUALIFY[i] ? (
+                    <span className="whitespace-nowrap rounded-full bg-ink/10 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wide text-ink/80">
+                      {QUALIFY[i]}
+                    </span>
+                  ) : null}
                 </Link>
               </Td>
               <Td className="text-center">{row.played}</Td>

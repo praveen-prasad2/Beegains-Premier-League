@@ -161,6 +161,7 @@ function FixtureForm({
           <Label htmlFor="fx-stage">Stage</Label>
           <Select id="fx-stage" {...register("stage")}>
             <option value="league">League (counts for points)</option>
+            <option value="semi">Semi-final</option>
             <option value="final">Final</option>
           </Select>
         </div>

@@ -12,6 +12,8 @@
     "test:watch": "vitest",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
     "seed:reset": "node --env-file=.env.local --import tsx scripts/seed.ts --reset",
+    "demo": "node --env-file=.env.local --import tsx scripts/demo-data.ts",
+    "demo:clear": "node --env-file=.env.local --import tsx scripts/demo-data.ts --clear",
     "set-role": "node --env-file=.env.local --import tsx scripts/set-role.ts"
   },
   "dependencies": {

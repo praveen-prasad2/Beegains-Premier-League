@@ -51,7 +51,7 @@ const bowlerRuns = (e: BallEvent) =>
 
 const creditsBowler = (kind: string) => kind !== "run out" && kind !== "retired out";
 
-function dismissalText(w: NonNullable<BallEvent["wicket"]>, bowler: string): string {
+export function dismissalText(w: NonNullable<BallEvent["wicket"]>, bowler: string): string {
   switch (w.kind) {
     case "bowled":
       return `b ${bowler}`;
@@ -179,6 +179,35 @@ export function ballFeed(innings: Innings): { event: BallEvent; label: string; c
     if (e.wicket) code = "W";
     return { event: e, label, code };
   });
+}
+
+/** Fall of wickets: "23-1 (Ajmal, 3.2 ov)". */
+export function fallOfWickets(innings: Innings): { score: string; player: string; over: string }[] {
+  let runs = 0;
+  let wickets = 0;
+  let legal = 0;
+  const out: { score: string; player: string; over: string }[] = [];
+  for (const e of innings.events) {
+    runs += ballRuns(e);
+    if (isLegal(e)) legal += 1;
+    if (e.wicket) {
+      wickets += 1;
+      out.push({ score: `${runs}-${wickets}`, player: e.wicket.playerOut, over: oversFromBalls(legal) });
+    }
+  }
+  return out;
+}
+
+/** Plain-English line for one ball: "Ansar to Ajmal, FOUR" / "... OUT, c Safvan b Ansar". */
+export function describeBall(e: BallEvent): string {
+  const parts: string[] = [];
+  if (e.extra === "wd") parts.push(e.extraRuns > 1 ? `wide + ${e.extraRuns - 1} run${e.extraRuns > 2 ? "s" : ""}` : "wide");
+  else if (e.extra === "nb") parts.push(e.runs ? `no-ball + ${e.runs} off the bat` : "no-ball");
+  else if (e.extra === "b") parts.push(`${e.extraRuns} bye${e.extraRuns === 1 ? "" : "s"}`);
+  else if (e.extra === "lb") parts.push(`${e.extraRuns} leg-bye${e.extraRuns === 1 ? "" : "s"}`);
+  else parts.push(e.runs === 4 ? "FOUR" : e.runs === 6 ? "SIX" : e.runs === 0 ? "no run" : `${e.runs} run${e.runs === 1 ? "" : "s"}`);
+  if (e.wicket) parts.push(`OUT! ${e.wicket.playerOut} ${dismissalText(e.wicket, e.bowler)}`);
+  return `${e.bowler} to ${e.batter}: ${parts.join(", ")}`;
 }
 
 /** Winner from the two innings totals. */

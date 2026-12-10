@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decideResult, summarizeInnings } from "@/lib/scoring";
 import { computePointsTable } from "@/lib/points";
+import { resolveKnockouts, semiWinner } from "@/lib/knockouts";
 import type { BallEvent, Innings, Match, Team } from "@/types";
 
 let n = 0;
@@ -135,5 +136,56 @@ describe("decideResult and points table", () => {
   it("ignores the final and upcoming matches", () => {
     const table = computePointsTable(teams, [match({ stage: "final" }), match({ status: "upcoming" })]);
     expect(table.every((r) => r.played === 0)).toBe(true);
+  });
+});
+
+describe("knockouts", () => {
+  const teams = [team("a"), team("b"), team("c")];
+  const match = (over: Partial<Match>): Match => ({
+    id: "m",
+    matchNo: 1,
+    label: "Match",
+    stage: "league",
+    date: "",
+    time: "",
+    venue: "",
+    homeTeamId: "a",
+    awayTeamId: "b",
+    oversPerInnings: 1,
+    maxOversPerBowler: 1,
+    status: "completed",
+    innings: [],
+    result: null,
+    ...over,
+  });
+  const done = (id: string, home: string, away: string, winner: string | null) =>
+    match({ id, homeTeamId: home, awayTeamId: away, status: "completed", result: { winnerTeamId: winner, text: "", noResult: false } });
+  const semi = () => match({ id: "semi", stage: "semi", homeTeamId: null, awayTeamId: null, status: "upcoming", innings: [], result: null });
+  const fin = () => match({ id: "final", stage: "final", homeTeamId: null, awayTeamId: null, status: "upcoming", innings: [], result: null });
+
+  it("waits for every league match before filling the playoffs", () => {
+    const ms = [done("m1", "a", "b", "a"), match({ id: "m2", status: "upcoming", innings: [] }), semi(), fin()];
+    expect(resolveKnockouts(teams, ms)).toEqual([]);
+  });
+
+  it("puts 1st in the Final and 2nd v 3rd in the Semi-final, then the semi winner in the Final", () => {
+    // a beats b, a beats c, b beats c: a 1st, b 2nd, c 3rd.
+    const league = [done("m1", "a", "b", "a"), done("m2", "c", "a", "a"), done("m3", "b", "c", "b")];
+    expect(resolveKnockouts(teams, [...league, semi(), fin()])).toEqual([
+      { id: "semi", homeTeamId: "b", awayTeamId: "c" },
+      { id: "final", homeTeamId: "a", awayTeamId: null },
+    ]);
+    const playedSemi = { ...done("semi", "b", "c", "c"), stage: "semi" as const };
+    expect(resolveKnockouts(teams, [...league, playedSemi, { ...fin(), homeTeamId: "a" }])).toEqual([
+      { id: "final", homeTeamId: "a", awayTeamId: "c" },
+    ]);
+  });
+
+  it("sends 2nd through when the Semi-final is tied, and never changes a started match", () => {
+    const tied = { ...done("semi", "b", "c", null), stage: "semi" as const };
+    expect(semiWinner(tied)).toBe("b");
+    const league = [done("m1", "a", "b", "a"), done("m2", "c", "a", "a"), done("m3", "b", "c", "b")];
+    const liveFinal = { ...fin(), status: "live" as const, homeTeamId: "x", awayTeamId: "y" };
+    expect(resolveKnockouts(teams, [...league, tied, liveFinal])).toEqual([]);
   });
 });

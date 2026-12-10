@@ -79,7 +79,7 @@ export interface Bid {
 }
 
 export type MatchStatus = "upcoming" | "live" | "completed" | "abandoned";
-export type MatchStage = "league" | "final";
+export type MatchStage = "league" | "semi" | "final";
 
 export type ExtraType = "wd" | "nb" | "b" | "lb";
 export type WicketKind =
@@ -153,6 +153,8 @@ export interface Match {
   status: MatchStatus;
   innings: Innings[];
   result: MatchResult | null;
+  /** Last change (epoch ms), so the scoring console can tell which copy is newer. */
+  updatedAt?: number;
 }
 
 export type UserRole = "admin" | "owner" | "viewer";

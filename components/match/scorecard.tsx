@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Table, Td, Th } from "@/components/ui/table";
-import { ballFeed, summarizeInnings } from "@/lib/scoring";
+import { ballFeed, describeBall, fallOfWickets, summarizeInnings } from "@/lib/scoring";
 import { cn } from "@/lib/utils";
 import type { Match, Team } from "@/types";
 
@@ -11,7 +11,16 @@ function strikeRate(runs: number, balls: number) {
   return balls ? ((runs / balls) * 100).toFixed(1) : "–";
 }
 
-export function Scorecard({ match, teams }: { match: Match; teams: Map<string, Team> }) {
+export function Scorecard({
+  match,
+  teams,
+  squads,
+}: {
+  match: Match;
+  teams: Map<string, Team>;
+  /** Team id -> player names, to list who did not bat. */
+  squads?: Map<string, string[]>;
+}) {
   const [tab, setTab] = useState(Math.max(0, match.innings.length - 1));
   const active = Math.min(tab, Math.max(0, match.innings.length - 1));
 
@@ -22,6 +31,9 @@ export function Scorecard({ match, teams }: { match: Match; teams: Map<string, T
   const innings = match.innings[active]!;
   const s = summarizeInnings(innings);
   const feed = ballFeed(innings).reverse();
+  const fow = fallOfWickets(innings);
+  const batted = new Set(s.batting.map((b) => b.name));
+  const didNotBat = (squads?.get(innings.battingTeamId) ?? []).filter((n) => !batted.has(n));
   const teamName = (id: string) => teams.get(id)?.name ?? "Team";
 
   return (
@@ -97,6 +109,17 @@ export function Scorecard({ match, teams }: { match: Match; teams: Map<string, T
                 </tr>
               </tfoot>
             </Table>
+            {didNotBat.length ? (
+              <p className="border-t border-ink/10 px-4 py-3 text-sm">
+                <span className="font-bold">Did not bat:</span> {didNotBat.join(", ")}
+              </p>
+            ) : null}
+            {fow.length ? (
+              <p className="border-t border-ink/10 px-4 py-3 text-sm">
+                <span className="font-bold">Fall of wickets:</span>{" "}
+                {fow.map((f) => `${f.score} (${f.player}, ${f.over} ov)`).join(" · ")}
+              </p>
+            ) : null}
           </div>
 
           <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
@@ -149,14 +172,7 @@ export function Scorecard({ match, teams }: { match: Match; teams: Map<string, T
                   >
                     {code}
                   </span>
-                  <span className="text-sm text-mist">
-                    {event.bowler} to {event.batter}
-                    {event.wicket ? (
-                      <span className="block font-semibold text-white">
-                        OUT: {event.wicket.playerOut} ({event.wicket.kind})
-                      </span>
-                    ) : null}
-                  </span>
+                  <span className={cn("text-sm", event.wicket ? "font-semibold text-white" : "text-mist")}>{describeBall(event)}</span>
                 </li>
               ))}
             </ol>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bowlingStatus, chaseInfo, isFreeHit, thisOver, validateBall } from "@/lib/scoring";
-import { battingPoints, bowlingPoints, computePlayerStats } from "@/lib/ratings";
+import { battingPoints, bowlingPoints, computePlayerStats, matchRatings, pressureIndex, wicketValue } from "@/lib/ratings";
 import type { BallEvent, Innings, Match } from "@/types";
 
 let n = 0;
@@ -83,27 +83,63 @@ describe("live helpers", () => {
     expect(thisOver(inn(over("X")))).toHaveLength(6);
   });
 });
-
-describe("ratings", () => {
-  it("batting points include boundaries, milestones and strike rate", () => {
-    // 26 off 12: 26 + 2 fours + 2*2 sixes + 8 (25+) + 6 (SR 216) = 46
-    expect(battingPoints(26, 12, 2, 2, false)).toBe(46);
-    expect(battingPoints(0, 3, 0, 0, true)).toBe(-2);
+describe("MVP ratings", () => {
+  it("batting: 1 per 10 runs plus strike rate, share and pressure", () => {
+    // 30 off 12; team 60 off 40 balls (1.5 a ball): base 3 + SR (30-18)/10 = 1.2 + share 30/60*4 = 2 + pressure 0
+    expect(battingPoints({ runs: 30, balls: 12, teamRuns: 60, teamBatRuns: 60, teamBalls: 40, pressureRuns: 0 })).toBeCloseTo(6.2);
+    // a slow innings loses points against the team's rate
+    expect(battingPoints({ runs: 5, balls: 10, teamRuns: 60, teamBatRuns: 60, teamBalls: 40, pressureRuns: 0 })).toBeCloseTo(0.5 - 1 + 1 / 3);
   });
 
-  it("bowling points include wickets, hauls and economy", () => {
-    // 3 wkts, 1 bowled, 12 balls, 10 runs (econ 5): 75 + 8 + 16 + 6 = 105
-    expect(bowlingPoints(3, 1, 0, 12, 10)).toBe(105);
+  it("wicket value depends on batting position and runs made", () => {
+    expect(wicketValue(1, 0)).toBe(2.5);
+    expect(wicketValue(3, 20)).toBe(3);
+    expect(wicketValue(8, 80)).toBe(3.5); // runs capped at 50
   });
 
-  it("aggregates stats and fielding across matches", () => {
+  it("bowling: wicket values, hauls, maidens, partnerships and economy", () => {
+    // 2 wickets (2.5 + 2) + haul 1 + 1 maiden 1.5 + stand of 30 broken 1.5 + economy (12 balls, match 1.5/ball = 18, gave 8) 2
+    expect(
+      bowlingPoints({ wicketValues: [2.5, 2], partnerships: [30, 5], maidens: 1, balls: 12, runs: 8, matchRunsPerBall: 1.5 }),
+    ).toBeCloseTo(10.5);
+  });
+
+  it("pressure rises with wickets and the required rate", () => {
+    expect(pressureIndex(0, null)).toBe(0);
+    expect(pressureIndex(3, null)).toBeCloseTo(0.3);
+    expect(pressureIndex(0, { needed: 24, ballsLeft: 12 })).toBeCloseTo(0.25); // 12 an over
+    expect(pressureIndex(9, { needed: 60, ballsLeft: 6 })).toBe(1);
+  });
+
+  it("fielding: 20% of the wicket for a catch, the full value for a run out", () => {
     const m = {
-      innings: [inn([ball({ runs: 4 }), ball({ wicket: { kind: "caught", playerOut: "A", fielder: "F" } })])],
+      status: "live", oversPerInnings: 6, result: null,
+      innings: [inn([
+        ball({ runs: 4 }),
+        ball({ wicket: { kind: "caught", playerOut: "A", fielder: "F" } }),
+        ball({ batter: "C", nonStriker: "B", wicket: { kind: "run out", playerOut: "B", fielder: "R" } }),
+      ])],
     } as unknown as Match;
     const stats = computePlayerStats([m]);
-    const a = stats.find((s) => s.name === "A")!;
-    expect(a).toMatchObject({ runs: 4, balls: 2, fours: 1, outs: 1, matches: 1 });
-    expect(stats.find((s) => s.name === "F")).toMatchObject({ catches: 1, rating: 12 });
+    expect(stats.find((s) => s.name === "A")).toMatchObject({ runs: 4, balls: 2, fours: 1, outs: 1, matches: 1 });
+    expect(stats.find((s) => s.name === "F")).toMatchObject({ catches: 1, fielding: 0.5 }); // opener: 2.5 * 20%
+    expect(stats.find((s) => s.name === "R")).toMatchObject({ runOuts: 1, fielding: 2.5 });
     expect(stats.find((s) => s.name === "X")).toMatchObject({ wickets: 1 });
+  });
+
+  it("match impact rewards the winners, the winning hit and the player of the match", () => {
+    const first = inn([ball({ runs: 6 }), ball({ runs: 4 })]);
+    const second: Innings = { ...inn([ball({ batter: "P", nonStriker: "Q", bowler: "A", runs: 6 }), ball({ batter: "P", nonStriker: "Q", bowler: "A", runs: 6 })]), battingTeamId: "t2", bowlingTeamId: "t1", closed: true };
+    const m = {
+      status: "completed", oversPerInnings: 6, result: { winnerTeamId: "t2", text: "", noResult: false },
+      innings: [{ ...first, closed: true }, second],
+    } as unknown as Match;
+    const ratings = matchRatings(m);
+    const p = ratings.find((r) => r.name === "P")!;
+    expect(p.playerOfMatch).toBe(true);
+    // 25% of own points (chase won with 4+ overs to spare) + 1 winning hit + 1 player of the match
+    expect(p.impact).toBeCloseTo((p.batting + p.bowling + p.fielding) * 0.25 + 2);
+    expect(ratings.find((r) => r.name === "A")!.impact).toBe(0); // losing side
+    expect(p.total).toBeCloseTo(p.batting + p.bowling + p.fielding + p.impact);
   });
 });
