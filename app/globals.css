@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* Theme: slate-navy surfaces, neutral text, one cricket-green accent.
+     Kept apart from the team colours (yellow, purple, red) so teams stand out. */
+  --color-night: #020617;   /* deepest: header, live screen */
+  --color-ink: #0b1324;     /* page background; also dark text on light fills */
+  --color-royal: #162033;   /* cards and panels */
+  --color-violet: #24324a;  /* raised panels, secondary buttons */
+  --color-lilac: #a9b6c9;   /* secondary text (AA on every surface above) */
+  --color-mist: #e5eaf1;    /* body text, light cards */
+  --color-accent: #34d399;  /* primary actions, highlights (dark text on it) */
+  --color-accent-hover: #6ee7b7;
+  --color-violet-hover: #31425f;
+  --color-flame: #dc2626;   /* live, wickets, danger (white text on it) */
+
+  /* Teams (logo colours; text on them comes from textOn() in lib/utils) */
+  --color-team-a: #fdb913;
+  --color-team-b: #3a225d;
+  --color-team-c: #d71920;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --radius-card: 1.125rem;
+
+  --animate-bid-flash: bid-flash 700ms ease-out;
+  --animate-live-pulse: live-pulse 1.4s ease-in-out infinite;
+
+  @keyframes bid-flash {
+    0% { transform: scale(1.08); background-color: rgb(52 211 153 / 0.35); }
+    100% { transform: scale(1); background-color: transparent; }
+  }
+  @keyframes live-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-ink font-sans text-mist antialiased;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-accent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) { padding-inline: 1.5rem; }
+  @media (width >= 64rem) { padding-inline: 2rem; }
+}
