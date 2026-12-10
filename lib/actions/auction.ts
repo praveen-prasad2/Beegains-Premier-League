@@ -302,12 +302,16 @@ export async function setAuctionRules(input: { onePerDraw: boolean }) {
   });
 }
 
-/** Wipe all auction results: every auctioned player pending, bid log cleared. Captains stay with their teams. */
+/**
+ * Wipe all auction results: every auctioned player pending, bid log cleared. Captains stay with their teams.
+ * Refused once the auction is complete, so the final squads can't be wiped by accident.
+ */
 export async function resetAuction() {
   return run(async () => {
     await requireAdmin();
     await withTransaction(async (session, d) => {
       const old = await readState(d, session);
+      if (old.status === "completed") throw new Rejected("The auction is complete, so it can't be reset.");
       await col(d, COLLECTIONS.players).updateMany(
         { isIcon: { $ne: true } },
         { $set: { status: "pending", soldToTeamId: null, soldPrice: null, acquiredBy: null, resolvedAt: null } },

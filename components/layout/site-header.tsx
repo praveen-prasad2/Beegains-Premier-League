@@ -19,7 +19,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/80">
       <div className="container-page flex h-16 items-center gap-4 lg:h-20">
         <Link href="/" className="flex shrink-0 items-center gap-3 rounded-lg" aria-label="BCL home">
-          <Logo width={96} height={40} priority className="w-20 lg:w-24" />
+          <Logo width={96} height={41} priority className="w-20 lg:w-24" />
           <span className="rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-ink">
             {SEASON.season}
           </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Gavel, Pause, Play, RotateCcw, SkipForward, Timer, Undo2, XCircle, ListRestart, Trash2 } from "lucide-react";
+import { Gavel, Pause, Play, RotateCcw, SkipForward, Timer, Undo2, XCircle, ListRestart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import {
@@ -9,7 +9,6 @@ import {
   markPlayerUnsold,
   nextPlayer,
   requeueUnsold,
-  resetAuction,
   setAuctionRules,
   setIncrement,
   setTimer,
@@ -143,26 +142,12 @@ export function AdminControls({
           </div>
         </div>
       ) : null}
-      <div className="flex flex-wrap items-center gap-3 border-t border-white/15 pt-4">
-        <Button
-          variant="danger"
-          disabled={busy}
-          onClick={() => {
-            if (window.confirm("Reset the whole auction? Every sale is undone and all purses are refilled. Captains stay with their teams.")) {
-              run("reset", resetAuction);
-            }
-          }}
-        >
-          <Trash2 aria-hidden />
-          {label("reset", "Reset auction")}
-        </Button>
-        {!showSettings ? (
-          <p className="flex items-center gap-2 text-xs text-lilac">
-            <RotateCcw className="size-3.5" aria-hidden />
-            Increment and re-queue are on the admin auction screen.
-          </p>
-        ) : null}
-      </div>
+      {!showSettings ? (
+        <p className="flex items-center gap-2 border-t border-white/15 pt-4 text-xs text-lilac">
+          <RotateCcw className="size-3.5" aria-hidden />
+          Increment and re-queue are on the admin auction screen.
+        </p>
+      ) : null}
     </div>
   );
 }

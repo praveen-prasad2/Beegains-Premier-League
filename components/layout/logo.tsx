@@ -5,13 +5,13 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * The BCL wordmark (white, transparent PNG): always place it on a dark background.
- * Falls back to a text wordmark until /public/bcl-logo.png is added.
+ * The BCL wordmark (white on transparent, /public/bcl-logo.webp, trimmed from bcl-logo.png): use on dark backgrounds.
+ * Falls back to a text wordmark if the image fails to load.
  */
 export function Logo({
   className,
   width = 120,
-  height = 48,
+  height = 51,
   priority,
 }: {
   className?: string;
@@ -34,7 +34,7 @@ export function Logo({
   }
   return (
     <Image
-      src="/bcl-logo.png"
+      src="/bcl-logo.webp"
       alt="BCL – Beegains Cricket League"
       width={width}
       height={height}

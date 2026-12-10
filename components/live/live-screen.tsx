@@ -27,7 +27,7 @@ export function LiveScreen({ initial }: { initial: ScreenData }) {
       </div>
 
       <header className="relative flex items-center gap-[2vw] px-[3vw] pt-[2vw]">
-        <Logo width={160} height={64} priority className="w-[9vw] min-w-24" />
+        <Logo width={160} height={68} priority className="w-[9vw] min-w-24" />
         <p className="font-heading text-[2.2vw] leading-none">
           {SEASON.name} <span className="text-accent">· {SEASON.season}</span>
         </p>

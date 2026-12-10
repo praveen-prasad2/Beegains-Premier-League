@@ -1,0 +1,3497 @@
+{
+  "takenAt": "2026-12-10T09:55:33.327Z",
+  "teams": [
+    {
+      "_id": "team-a",
+      "name": "Super Kings",
+      "slug": "super-kings",
+      "initial": "SK",
+      "color": "#FDB913",
+      "logo": "/teams/super-kings.webp",
+      "captain": "Safvan",
+      "ownerUid": null,
+      "ownerEmail": null,
+      "purse": 100000,
+      "spent": 87000,
+      "playerIds": [
+        "icon-safvan",
+        "player-adarsh",
+        "player-shameer-sir",
+        "player-safvan-kc",
+        "player-shimal",
+        "player-ameen",
+        "player-jyothish",
+        "player-savad",
+        "player-abhijith"
+      ]
+    },
+    {
+      "_id": "team-b",
+      "name": "Knight Riders",
+      "slug": "knight-riders",
+      "initial": "KR",
+      "color": "#3A225D",
+      "logo": "/teams/knight-riders.webp",
+      "captain": "Ajmal",
+      "ownerUid": null,
+      "ownerEmail": null,
+      "purse": 100000,
+      "spent": 87500,
+      "playerIds": [
+        "icon-ajmal",
+        "player-abhishek",
+        "player-shaheen",
+        "player-adil",
+        "player-faris",
+        "player-kiran",
+        "player-fuad",
+        "player-cheriyan",
+        "player-asim"
+      ]
+    },
+    {
+      "_id": "team-c",
+      "name": "Royal Challengers",
+      "slug": "royal-challengers",
+      "initial": "RC",
+      "color": "#D71920",
+      "logo": "/teams/royal-challengers.webp",
+      "captain": "Ansar",
+      "ownerUid": null,
+      "ownerEmail": null,
+      "purse": 100000,
+      "spent": 92000,
+      "playerIds": [
+        "icon-ansar",
+        "player-sulthan",
+        "player-shafeek",
+        "player-nishan",
+        "player-dilshad",
+        "player-riyas",
+        "player-ajnas",
+        "player-jinan",
+        "player-akhil"
+      ]
+    }
+  ],
+  "players": [
+    {
+      "_id": "icon-ajmal",
+      "name": "Ajmal",
+      "role": "Bowler",
+      "photoUrl": "/players/web/ajmal.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 0,
+      "acquiredBy": "icon",
+      "resolvedAt": 1796881355350,
+      "basePrice": 0,
+      "draw": 0,
+      "isIcon": true,
+      "order": 2
+    },
+    {
+      "_id": "player-shaheen",
+      "name": "Shaheen",
+      "role": "Batter",
+      "photoUrl": "/players/web/shaheen.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 17000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893245211,
+      "basePrice": 5000,
+      "draw": 2,
+      "isIcon": false,
+      "order": 9
+    },
+    {
+      "_id": "icon-ansar",
+      "name": "Ansar",
+      "role": "Bowler",
+      "photoUrl": "/players/web/ansar.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 0,
+      "acquiredBy": "icon",
+      "resolvedAt": 1796881355350,
+      "basePrice": 0,
+      "draw": 0,
+      "isIcon": true,
+      "order": 1
+    },
+    {
+      "_id": "player-shameer-sir",
+      "name": "Sameer",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/sameer.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 15500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893076984,
+      "basePrice": 5000,
+      "draw": 2,
+      "isIcon": false,
+      "order": 8
+    },
+    {
+      "_id": "player-abhishek",
+      "name": "Abhishek",
+      "role": "Batter",
+      "photoUrl": "/players/web/abhishek.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 9000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796892750224,
+      "basePrice": 5000,
+      "draw": 1,
+      "isIcon": false,
+      "order": 4
+    },
+    {
+      "_id": "player-sulthan",
+      "name": "Sulthan",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/sulthan.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 27500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796892679959,
+      "basePrice": 5000,
+      "draw": 1,
+      "isIcon": false,
+      "order": 6
+    },
+    {
+      "_id": "player-adarsh",
+      "name": "Adarsh",
+      "role": "Batter",
+      "photoUrl": "/players/web/adarsh.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796892757877,
+      "basePrice": 5000,
+      "draw": 1,
+      "isIcon": false,
+      "order": 5
+    },
+    {
+      "_id": "icon-safvan",
+      "name": "Safvan",
+      "role": "Bowler",
+      "photoUrl": "/players/web/safvan.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 0,
+      "acquiredBy": "icon",
+      "resolvedAt": 1796881355350,
+      "basePrice": 0,
+      "draw": 0,
+      "isIcon": true,
+      "order": 3
+    },
+    {
+      "_id": "player-shafeek",
+      "name": "Shafeek",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/shafeek.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893252899,
+      "basePrice": 5000,
+      "draw": 2,
+      "isIcon": false,
+      "order": 7
+    },
+    {
+      "_id": "player-riyas",
+      "name": "Riyas",
+      "role": "Bowler",
+      "photoUrl": "/players/web/riyas.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894414740,
+      "basePrice": 5000,
+      "draw": 5,
+      "isIcon": false,
+      "order": 16
+    },
+    {
+      "_id": "player-fuad",
+      "name": "Fuad",
+      "role": "Batter",
+      "photoUrl": "/players/web/fuad.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894834011,
+      "basePrice": 5000,
+      "draw": 6,
+      "isIcon": false,
+      "order": 21
+    },
+    {
+      "_id": "player-savad",
+      "name": "Savad",
+      "role": "Batter",
+      "photoUrl": "/players/web/savad.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 17500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895439638,
+      "basePrice": 5000,
+      "draw": 7,
+      "isIcon": false,
+      "order": 23
+    },
+    {
+      "_id": "player-safvan-kc",
+      "name": "Safvan KC",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/safvan-kc.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 13500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893587840,
+      "basePrice": 5000,
+      "draw": 3,
+      "isIcon": false,
+      "order": 12
+    },
+    {
+      "_id": "player-nishan",
+      "name": "Nishan",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/nishan.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893641113,
+      "basePrice": 5000,
+      "draw": 3,
+      "isIcon": false,
+      "order": 10
+    },
+    {
+      "_id": "player-ameen",
+      "name": "Ameen",
+      "role": "Bowler",
+      "photoUrl": "/players/web/ameen.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894409193,
+      "basePrice": 5000,
+      "draw": 5,
+      "isIcon": false,
+      "order": 18
+    },
+    {
+      "_id": "player-jyothish",
+      "name": "Jyothish",
+      "role": "Batter",
+      "photoUrl": "/players/web/jyothish.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 18000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894824631,
+      "basePrice": 5000,
+      "draw": 6,
+      "isIcon": false,
+      "order": 19
+    },
+    {
+      "_id": "player-jinan",
+      "name": "Jinan",
+      "role": "Batter",
+      "photoUrl": "/players/web/jinan.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 30500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895241652,
+      "basePrice": 5000,
+      "draw": 7,
+      "isIcon": false,
+      "order": 24
+    },
+    {
+      "_id": "player-abhijith",
+      "name": "Abhijith",
+      "role": "Batter",
+      "photoUrl": "/players/web/abhijith.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895574046,
+      "basePrice": 5000,
+      "draw": 8,
+      "isIcon": false,
+      "order": 25
+    },
+    {
+      "_id": "player-asim",
+      "name": "Asim",
+      "role": "Batter",
+      "photoUrl": "/players/web/asim.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895512524,
+      "basePrice": 5000,
+      "draw": 8,
+      "isIcon": false,
+      "order": 26
+    },
+    {
+      "_id": "player-kiran",
+      "name": "Kiran",
+      "role": "Bowler",
+      "photoUrl": "/players/web/kiran.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 36500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894372515,
+      "basePrice": 5000,
+      "draw": 5,
+      "isIcon": false,
+      "order": 17
+    },
+    {
+      "_id": "player-adil",
+      "name": "Adil",
+      "role": "All-rounder",
+      "photoUrl": "/players/web/adil.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893647541,
+      "basePrice": 5000,
+      "draw": 3,
+      "isIcon": false,
+      "order": 11
+    },
+    {
+      "_id": "player-dilshad",
+      "name": "Dilshad",
+      "role": "Batter",
+      "photoUrl": "/players/web/dilshad.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 6000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893757338,
+      "basePrice": 5000,
+      "draw": 4,
+      "isIcon": false,
+      "order": 13
+    },
+    {
+      "_id": "player-faris",
+      "name": "Faris",
+      "role": "Batter",
+      "photoUrl": "/players/web/faris.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893859609,
+      "basePrice": 5000,
+      "draw": 4,
+      "isIcon": false,
+      "order": 15
+    },
+    {
+      "_id": "player-ajnas",
+      "name": "Ajnas",
+      "role": "Batter",
+      "photoUrl": "/players/web/ajnas.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 8000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796894615933,
+      "basePrice": 5000,
+      "draw": 6,
+      "isIcon": false,
+      "order": 20
+    },
+    {
+      "_id": "player-cheriyan",
+      "name": "Cheriyan",
+      "role": "Batter",
+      "photoUrl": "/players/web/cheriyan.webp",
+      "status": "sold",
+      "soldToTeamId": "team-b",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895445588,
+      "basePrice": 5000,
+      "draw": 7,
+      "isIcon": false,
+      "order": 22
+    },
+    {
+      "_id": "player-shimal",
+      "name": "Shimal",
+      "role": "Batter",
+      "photoUrl": "/players/web/shimal.webp",
+      "status": "sold",
+      "soldToTeamId": "team-a",
+      "soldPrice": 7500,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796893852908,
+      "basePrice": 5000,
+      "draw": 4,
+      "isIcon": false,
+      "order": 14
+    },
+    {
+      "_id": "player-akhil",
+      "name": "Akhil",
+      "role": "Batter",
+      "photoUrl": "/players/web/akhil.webp",
+      "status": "sold",
+      "soldToTeamId": "team-c",
+      "soldPrice": 5000,
+      "acquiredBy": "auction",
+      "resolvedAt": 1796895566861,
+      "basePrice": 5000,
+      "draw": 8,
+      "isIcon": false,
+      "order": 27
+    }
+  ],
+  "auction": [
+    {
+      "_id": "state",
+      "status": "completed",
+      "currentPlayerId": null,
+      "currentBid": null,
+      "leadingTeamId": null,
+      "increment": 500,
+      "history": [],
+      "timerEnabled": false,
+      "timerSeconds": 10,
+      "timerEndsAt": null,
+      "onePerDraw": true,
+      "updatedAt": 1796895574046
+    }
+  ],
+  "bids": [
+    {
+      "_id": "867c3b5c-afd0-48a6-b4e8-387ce19da668",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796892219265,
+      "undone": false
+    },
+    {
+      "_id": "8a57519e-632c-4e3e-ba0f-4a35fbe34572",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796892222708,
+      "undone": false
+    },
+    {
+      "_id": "dee89b74-1882-4ffc-b2b2-cbbb8fcc33ff",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796892226050,
+      "undone": false
+    },
+    {
+      "_id": "ed90ad7c-902f-4bb2-af2e-68c91954a4dd",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796892235892,
+      "undone": false
+    },
+    {
+      "_id": "77dbfcb3-9e66-4dc5-9462-815c03bc32de",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796892246744,
+      "undone": false
+    },
+    {
+      "_id": "3a8b22fc-f914-4300-8815-33d4adb17e39",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796892252179,
+      "undone": false
+    },
+    {
+      "_id": "f69bf55b-c02b-4c19-aa6e-07c3ef38113c",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796892256554,
+      "undone": false
+    },
+    {
+      "_id": "123d7d56-c538-4bab-9b11-b5497d007668",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796892260548,
+      "undone": false
+    },
+    {
+      "_id": "2b359082-b30b-4bf4-a28d-b2ed59664816",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796892276215,
+      "undone": false
+    },
+    {
+      "_id": "a1ce0663-0840-4208-b633-4bb24c9a0e1e",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796892282141,
+      "undone": false
+    },
+    {
+      "_id": "d0fb6a0c-920f-4ee4-a24e-2ce860f7aba4",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796892289092,
+      "undone": false
+    },
+    {
+      "_id": "a356cf07-eec4-4234-b69c-7ebdd199cdeb",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796892296471,
+      "undone": false
+    },
+    {
+      "_id": "56015cfd-a9de-4fdb-a2f3-1bbb5810883b",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796892299058,
+      "undone": false
+    },
+    {
+      "_id": "16e91afa-fb3d-453e-847f-a99eeb7a71ec",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796892307171,
+      "undone": false
+    },
+    {
+      "_id": "b4dd8449-4844-4afc-b2bd-2535bc5cb283",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796892310728,
+      "undone": false
+    },
+    {
+      "_id": "34ee2f45-1431-45ba-854b-1d67b6b3be31",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796892315625,
+      "undone": false
+    },
+    {
+      "_id": "79407803-1c60-4411-a2c2-59dd81bb2751",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796892318948,
+      "undone": false
+    },
+    {
+      "_id": "f2ca9dda-1dad-4e2e-8338-ca29c8a5ab52",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796892331107,
+      "undone": false
+    },
+    {
+      "_id": "9e013605-5aa4-4524-9c8c-1a7cc74c9a13",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796892335114,
+      "undone": false
+    },
+    {
+      "_id": "83db823f-739e-40c7-8a7b-09e942a45edd",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796892338638,
+      "undone": false
+    },
+    {
+      "_id": "bc518acf-c845-4cc3-bb0b-8c7bb2ca970a",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796892350270,
+      "undone": false
+    },
+    {
+      "_id": "f20a0a46-a6ff-49b5-af32-b99afcaf1642",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796892373056,
+      "undone": false
+    },
+    {
+      "_id": "0411121c-d003-45ab-8c03-fce799cfd016",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796892377707,
+      "undone": false
+    },
+    {
+      "_id": "169444b7-180d-4058-aad5-6fbf2d75f7c6",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796892391626,
+      "undone": false
+    },
+    {
+      "_id": "f7785204-8d96-4da3-a2a2-60d7761695bd",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796892398485,
+      "undone": false
+    },
+    {
+      "_id": "0f22902f-8a74-48f6-a9b7-e4beaf127444",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 17500,
+      "uid": "admin",
+      "createdAt": 1796892418326,
+      "undone": false
+    },
+    {
+      "_id": "3189aafd-ab02-4a68-aea2-3d622fef3496",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 18000,
+      "uid": "admin",
+      "createdAt": 1796892420735,
+      "undone": false
+    },
+    {
+      "_id": "33bd118f-7e28-4fd9-959c-8eac0718deaa",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 18500,
+      "uid": "admin",
+      "createdAt": 1796892428989,
+      "undone": false
+    },
+    {
+      "_id": "450f5dc2-d47d-4a7f-b461-b640b1399ef0",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 19000,
+      "uid": "admin",
+      "createdAt": 1796892444357,
+      "undone": false
+    },
+    {
+      "_id": "a0f8b688-3afe-4586-8fe7-7c4344bb9b2c",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 19500,
+      "uid": "admin",
+      "createdAt": 1796892451829,
+      "undone": false
+    },
+    {
+      "_id": "2f62843b-9e40-4733-b973-86042bee6a22",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 20000,
+      "uid": "admin",
+      "createdAt": 1796892459576,
+      "undone": false
+    },
+    {
+      "_id": "cb983b15-c565-42f3-8606-130843f53ddd",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 20500,
+      "uid": "admin",
+      "createdAt": 1796892477542,
+      "undone": false
+    },
+    {
+      "_id": "f93187ee-0edb-4661-882c-9b605ed8cde6",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 21000,
+      "uid": "admin",
+      "createdAt": 1796892482868,
+      "undone": false
+    },
+    {
+      "_id": "154a7019-5571-4dd1-82fb-dd1dc34c4559",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 21500,
+      "uid": "admin",
+      "createdAt": 1796892494878,
+      "undone": false
+    },
+    {
+      "_id": "32167c41-ef10-4763-abbb-0fcee1be910e",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 22000,
+      "uid": "admin",
+      "createdAt": 1796892507124,
+      "undone": false
+    },
+    {
+      "_id": "d7f48e5b-28e5-4f0f-ac3e-778ed743fab5",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 22500,
+      "uid": "admin",
+      "createdAt": 1796892514576,
+      "undone": false
+    },
+    {
+      "_id": "9a25cb59-b961-40af-bb18-e619c3225195",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 23000,
+      "uid": "admin",
+      "createdAt": 1796892526011,
+      "undone": true
+    },
+    {
+      "_id": "68602cf2-b1f3-40ce-b11b-1ff8e4a1c6cd",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 23000,
+      "uid": "admin",
+      "createdAt": 1796892547601,
+      "undone": false
+    },
+    {
+      "_id": "4020df6a-fde8-4f84-a661-df992fd4d8db",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 23500,
+      "uid": "admin",
+      "createdAt": 1796892554471,
+      "undone": false
+    },
+    {
+      "_id": "0c02b2f4-4460-4869-bf87-1c7859c6f9e0",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 24000,
+      "uid": "admin",
+      "createdAt": 1796892564830,
+      "undone": false
+    },
+    {
+      "_id": "578e56de-82c8-4035-b25a-848d419b664f",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 24500,
+      "uid": "admin",
+      "createdAt": 1796892575289,
+      "undone": false
+    },
+    {
+      "_id": "f7cc9f61-ddf6-4693-abb7-4cee70bddde0",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 25000,
+      "uid": "admin",
+      "createdAt": 1796892585538,
+      "undone": false
+    },
+    {
+      "_id": "3186f901-9fff-42ef-9281-73e961cdd8e1",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 25500,
+      "uid": "admin",
+      "createdAt": 1796892609143,
+      "undone": false
+    },
+    {
+      "_id": "b7c8fda0-9581-406c-a967-84bee3126eb0",
+      "playerId": "player-sulthan",
+      "teamId": "team-a",
+      "amount": 26000,
+      "uid": "admin",
+      "createdAt": 1796892612248,
+      "undone": false
+    },
+    {
+      "_id": "d4fce972-e972-4fa8-8d9c-a309524e6e5f",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 26500,
+      "uid": "admin",
+      "createdAt": 1796892616602,
+      "undone": false
+    },
+    {
+      "_id": "fc1dfdae-4438-4cfe-9a24-4632fba2a8a0",
+      "playerId": "player-sulthan",
+      "teamId": "team-b",
+      "amount": 27000,
+      "uid": "admin",
+      "createdAt": 1796892665256,
+      "undone": false
+    },
+    {
+      "_id": "a2495a54-06c6-4f9a-bae8-8f896901eafb",
+      "playerId": "player-sulthan",
+      "teamId": "team-c",
+      "amount": 27500,
+      "uid": "admin",
+      "createdAt": 1796892670451,
+      "undone": false
+    },
+    {
+      "_id": "fb016c8f-c0a8-4171-b02b-240f96a3ba13",
+      "playerId": "player-abhishek",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796892696356,
+      "undone": false
+    },
+    {
+      "_id": "c98d7342-0600-4875-8429-0ebd0330ba00",
+      "playerId": "player-abhishek",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796892700392,
+      "undone": false
+    },
+    {
+      "_id": "f6a2e794-61df-45c2-8575-093182e99a49",
+      "playerId": "player-abhishek",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796892702943,
+      "undone": false
+    },
+    {
+      "_id": "1b0452d7-b630-452c-8ff7-34c2136b1bb4",
+      "playerId": "player-abhishek",
+      "teamId": "team-a",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796892707362,
+      "undone": false
+    },
+    {
+      "_id": "584d06c2-5611-4443-88a7-73c625db9254",
+      "playerId": "player-abhishek",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796892710005,
+      "undone": false
+    },
+    {
+      "_id": "b2edef34-a862-414e-a3c9-68ec4ae3aea5",
+      "playerId": "player-abhishek",
+      "teamId": "team-a",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796892716892,
+      "undone": false
+    },
+    {
+      "_id": "939a2361-ca5a-47ff-b840-765b7859b1f7",
+      "playerId": "player-abhishek",
+      "teamId": "team-b",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796892719634,
+      "undone": false
+    },
+    {
+      "_id": "dc8b2062-8430-43bb-8597-43c5bc4faaff",
+      "playerId": "player-abhishek",
+      "teamId": "team-a",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796892723724,
+      "undone": false
+    },
+    {
+      "_id": "a04b21cc-1736-4e2e-bbb3-a5e1c8b8cbb7",
+      "playerId": "player-abhishek",
+      "teamId": "team-b",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796892726384,
+      "undone": false
+    },
+    {
+      "_id": "7a5ed132-2993-4e7a-a371-7976d56a90de",
+      "playerId": "player-adarsh",
+      "teamId": "team-a",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796892754179,
+      "undone": false
+    },
+    {
+      "_id": "f5af7425-dc53-4993-9ad6-8270654ced00",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796892774432,
+      "undone": false
+    },
+    {
+      "_id": "da9ffd84-984b-4b12-bbf5-96d49eff167d",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796892785095,
+      "undone": false
+    },
+    {
+      "_id": "43ac3ca7-e8fa-491d-9472-324929ca4522",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796892794404,
+      "undone": false
+    },
+    {
+      "_id": "9ec39a24-2ba6-4edf-afe2-70500463708a",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796892829610,
+      "undone": false
+    },
+    {
+      "_id": "436b0ac6-b3bf-430e-a282-e6bf270d1f15",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796892834104,
+      "undone": false
+    },
+    {
+      "_id": "0c7d45ce-58f5-4042-b2eb-5210234dba8e",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796892842528,
+      "undone": false
+    },
+    {
+      "_id": "fc4f937f-a5b3-4b52-9e14-ed4c3b272e90",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-b",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796892847191,
+      "undone": false
+    },
+    {
+      "_id": "7d303ac3-df45-4213-8600-65d6f8c500d2",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796892858016,
+      "undone": false
+    },
+    {
+      "_id": "26927cdf-7d75-4d9b-a114-ea64e0f913a1",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796892873097,
+      "undone": false
+    },
+    {
+      "_id": "f799f272-704c-4e50-a485-7c0d7ea59342",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796892881659,
+      "undone": false
+    },
+    {
+      "_id": "6b78554c-b98a-446b-96dc-6304a13e2c84",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796892891437,
+      "undone": true
+    },
+    {
+      "_id": "516402ce-adc6-42f7-9ae3-bc8aa5969526",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-b",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796892897246,
+      "undone": false
+    },
+    {
+      "_id": "22055fd9-82e5-44f2-8d6b-cf99f1b85144",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796892901611,
+      "undone": false
+    },
+    {
+      "_id": "9747d327-4c87-40bd-b152-31fb63e776ff",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-b",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796892916236,
+      "undone": false
+    },
+    {
+      "_id": "84a2f124-8e2b-4d8d-b0c7-dd236de911ad",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796892928984,
+      "undone": false
+    },
+    {
+      "_id": "ddf3b1cd-ea9e-4ed2-919f-ca4a2434f3dd",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796892933647,
+      "undone": false
+    },
+    {
+      "_id": "68570661-4091-49bc-8210-01bde86ad602",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796892942355,
+      "undone": false
+    },
+    {
+      "_id": "daee7383-4b7f-4754-aef5-614eb69235fb",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796892946983,
+      "undone": false
+    },
+    {
+      "_id": "ae1bd2cf-c126-44d1-bc60-518c0bd15de9",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796892975063,
+      "undone": false
+    },
+    {
+      "_id": "1b2d8283-5327-48d1-8726-8dbfe537e510",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796892989177,
+      "undone": false
+    },
+    {
+      "_id": "3a2ea027-7054-4ad3-9dac-8f656a5dd770",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796892996816,
+      "undone": false
+    },
+    {
+      "_id": "9af884c1-d710-4090-a751-b3543c30a9b5",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-c",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796893003316,
+      "undone": false
+    },
+    {
+      "_id": "500c46e8-37d2-4973-a5b0-b88fd112143d",
+      "playerId": "player-shameer-sir",
+      "teamId": "team-a",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796893069760,
+      "undone": false
+    },
+    {
+      "_id": "5f901c13-220f-4247-9b08-28bd65ce5624",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893084923,
+      "undone": false
+    },
+    {
+      "_id": "f718ef71-cac8-44dd-9dcf-d0635b25d684",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796893090013,
+      "undone": false
+    },
+    {
+      "_id": "38715ff7-4ac5-42b7-9ac6-75941c14a04e",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796893095521,
+      "undone": false
+    },
+    {
+      "_id": "ede1d5d6-069d-4e96-b515-4418703365e4",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796893110080,
+      "undone": false
+    },
+    {
+      "_id": "c59842d0-e9c9-498e-a1c7-dfa7838b0286",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796893117448,
+      "undone": false
+    },
+    {
+      "_id": "db6030dc-5608-44db-8f9b-0242255139bb",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796893122773,
+      "undone": false
+    },
+    {
+      "_id": "e4e8a277-9161-4d9e-9baa-c4f7f8a1b410",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796893131023,
+      "undone": false
+    },
+    {
+      "_id": "b439c525-0c68-431e-a659-df16dd133141",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796893134366,
+      "undone": false
+    },
+    {
+      "_id": "00d914e0-1e9f-4469-9890-2e8b56dae9cc",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796893138966,
+      "undone": false
+    },
+    {
+      "_id": "7cb5c1ac-0a2d-4e93-a0a1-e373e6bf6be9",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796893145509,
+      "undone": false
+    },
+    {
+      "_id": "a85987d8-cfd0-4539-9125-205cf3734cfa",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796893151129,
+      "undone": false
+    },
+    {
+      "_id": "00b3a4ce-2020-40b3-aa19-4d7c9d3e8430",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796893156135,
+      "undone": false
+    },
+    {
+      "_id": "0fb3f827-bc0f-4bc9-af3c-ba631f5d4e8b",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796893164951,
+      "undone": false
+    },
+    {
+      "_id": "b3425868-ff5c-4ed9-8394-73746ae44539",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796893170707,
+      "undone": false
+    },
+    {
+      "_id": "ba992bf5-3213-45ee-a19d-84442d3eb719",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796893177846,
+      "undone": false
+    },
+    {
+      "_id": "8c4a449c-1a9a-49be-a8b2-a9d15f799f9f",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796893183314,
+      "undone": false
+    },
+    {
+      "_id": "2537df0f-3b18-46c5-86a8-feff70714cd2",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796893189669,
+      "undone": false
+    },
+    {
+      "_id": "42ac1c6f-08b3-4d78-be3b-d032cd76f8fd",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796893196624,
+      "undone": false
+    },
+    {
+      "_id": "d9653088-c63c-4112-9631-5f09bee30c50",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796893201535,
+      "undone": false
+    },
+    {
+      "_id": "41ce64bb-21d3-44d2-b275-9f19ab55bedd",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796893207475,
+      "undone": false
+    },
+    {
+      "_id": "7eb9037d-e587-455b-afeb-b5d3ea4fe468",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796893212294,
+      "undone": false
+    },
+    {
+      "_id": "0bb20819-98a8-4470-90ec-6e35068a923a",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796893216388,
+      "undone": false
+    },
+    {
+      "_id": "f788ef9b-d65d-4023-9b36-9e47c0e3851d",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796893222676,
+      "undone": false
+    },
+    {
+      "_id": "cd2c6393-8f36-456d-8743-7de3190f4d01",
+      "playerId": "player-shaheen",
+      "teamId": "team-c",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796893226061,
+      "undone": false
+    },
+    {
+      "_id": "378ead17-6e92-4f77-b153-f8b054dd9cba",
+      "playerId": "player-shaheen",
+      "teamId": "team-b",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796893238644,
+      "undone": false
+    },
+    {
+      "_id": "0710e784-7f69-4b94-b2fb-85e82a64fbd1",
+      "playerId": "player-shafeek",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893250155,
+      "undone": false
+    },
+    {
+      "_id": "05717ce9-fcb4-46af-8552-167d2d835f27",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893275031,
+      "undone": false
+    },
+    {
+      "_id": "c24b3b9e-64ac-4cbf-9e18-c72f5aa6bbb1",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796893277081,
+      "undone": false
+    },
+    {
+      "_id": "0fb875ec-fb71-4498-a854-09ad33cd5ae9",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796893309461,
+      "undone": false
+    },
+    {
+      "_id": "b4cba118-7eeb-461d-912a-8577bad47962",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796893312579,
+      "undone": false
+    },
+    {
+      "_id": "51349287-0e31-400e-a19f-55a6b1995b3e",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796893319943,
+      "undone": false
+    },
+    {
+      "_id": "5703d733-9aa2-486f-8083-2dd952651992",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796893322778,
+      "undone": false
+    },
+    {
+      "_id": "2b97098b-b313-4028-8eee-4e14865a7e57",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796893338200,
+      "undone": false
+    },
+    {
+      "_id": "c027564d-d607-4188-b2a9-e5ec7dd64247",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796893346359,
+      "undone": false
+    },
+    {
+      "_id": "288ecf11-46d8-45f1-ab32-1ede18210ef9",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796893350738,
+      "undone": false
+    },
+    {
+      "_id": "389e4064-bd4d-46f5-9b39-e295ba97c995",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796893361683,
+      "undone": false
+    },
+    {
+      "_id": "bcaa43da-3031-4c3d-aa7f-67504ec264e8",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796893365152,
+      "undone": false
+    },
+    {
+      "_id": "f61ad426-9b1d-499f-bbef-1b5c822efd05",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796893392188,
+      "undone": false
+    },
+    {
+      "_id": "defb465e-79fb-4e6f-95cc-20ccc34378a5",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796893400707,
+      "undone": false
+    },
+    {
+      "_id": "5b96a817-0007-41ef-b08c-07d94a62e7d6",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796893410329,
+      "undone": false
+    },
+    {
+      "_id": "435777e3-abd8-4492-b7e4-e550f999d23f",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-b",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796893440826,
+      "undone": false
+    },
+    {
+      "_id": "2579ace2-c25a-448b-9bae-403a4ae5c04f",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796893486831,
+      "undone": false
+    },
+    {
+      "_id": "b2c82f66-dd87-411b-b745-c4d97a17b14a",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-c",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796893521709,
+      "undone": false
+    },
+    {
+      "_id": "c07b9ef4-ff18-4217-b534-bb0ca18f7fc1",
+      "playerId": "player-safvan-kc",
+      "teamId": "team-a",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796893538677,
+      "undone": false
+    },
+    {
+      "_id": "c1276328-d47f-45f9-acd2-2c31b40fb878",
+      "playerId": "player-nishan",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893602403,
+      "undone": false
+    },
+    {
+      "_id": "dfcf68ce-2745-490c-90b2-2797b2e6e7a6",
+      "playerId": "player-adil",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893644993,
+      "undone": false
+    },
+    {
+      "_id": "5340dc82-712c-4d4a-b12d-3f1bb4b2d078",
+      "playerId": "player-dilshad",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893664452,
+      "undone": false
+    },
+    {
+      "_id": "f6eb2619-2c60-4b52-98e9-493eeb110cca",
+      "playerId": "player-dilshad",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796893683674,
+      "undone": false
+    },
+    {
+      "_id": "0ff9d0d1-f47f-446d-beea-15564914fa57",
+      "playerId": "player-dilshad",
+      "teamId": "team-c",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796893712463,
+      "undone": false
+    },
+    {
+      "_id": "04a39989-f52e-41f0-965a-95642366d725",
+      "playerId": "player-shimal",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893767260,
+      "undone": false
+    },
+    {
+      "_id": "c438f59a-00e2-405b-87f3-7acf44768771",
+      "playerId": "player-shimal",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796893775356,
+      "undone": false
+    },
+    {
+      "_id": "9f70e111-aa93-4a8f-8134-461abf05b5c5",
+      "playerId": "player-shimal",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796893782495,
+      "undone": false
+    },
+    {
+      "_id": "a3f66bfe-b3bd-47e0-abcf-42bcf339f218",
+      "playerId": "player-shimal",
+      "teamId": "team-a",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796893787042,
+      "undone": false
+    },
+    {
+      "_id": "7255e295-1ff4-45d7-af1e-2714e5430a40",
+      "playerId": "player-shimal",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796893805140,
+      "undone": false
+    },
+    {
+      "_id": "705b9195-6587-43cf-a8aa-622ef35aba3a",
+      "playerId": "player-shimal",
+      "teamId": "team-a",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796893808622,
+      "undone": false
+    },
+    {
+      "_id": "a1957e06-5a6e-40f8-92ef-c69f673f424d",
+      "playerId": "player-faris",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893856847,
+      "undone": false
+    },
+    {
+      "_id": "d04271ef-448a-41e7-b565-d9d430cbf0f6",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796893870589,
+      "undone": false
+    },
+    {
+      "_id": "fed3d28d-3d3a-4a56-b3d6-916a2de70ab5",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796893882823,
+      "undone": false
+    },
+    {
+      "_id": "632979df-6390-412b-8c74-7cb47816fc12",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796893901782,
+      "undone": false
+    },
+    {
+      "_id": "aa47c9c2-c623-469c-9212-396c5937e0c7",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796893913526,
+      "undone": false
+    },
+    {
+      "_id": "0b7ddac4-f7eb-439f-bcf1-ac0cd9c0139e",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796893917812,
+      "undone": false
+    },
+    {
+      "_id": "81443165-b678-42ca-a75d-4cc06a9bf595",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796893921807,
+      "undone": false
+    },
+    {
+      "_id": "a07d7f93-9073-44b0-bd5b-07fdcc48b449",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796893940533,
+      "undone": false
+    },
+    {
+      "_id": "82fe3129-b076-4da8-87b5-2f5f017cf18e",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796893942950,
+      "undone": false
+    },
+    {
+      "_id": "959360c9-5c83-4827-9b08-461da62c738e",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796893949617,
+      "undone": false
+    },
+    {
+      "_id": "87a76a47-570d-41ba-bf5a-5bc26dcaecf5",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796893957969,
+      "undone": false
+    },
+    {
+      "_id": "ca17d4b4-12dd-4f9d-b1f1-c2244a663d91",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796893962186,
+      "undone": false
+    },
+    {
+      "_id": "a47eecc2-ec0d-4d2f-90e8-4369aa0d22f7",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796893967945,
+      "undone": false
+    },
+    {
+      "_id": "72625b57-e3f1-496f-b141-480e311eda7c",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796893970579,
+      "undone": false
+    },
+    {
+      "_id": "4048959d-8bd1-4bbc-8ab0-7e53405a07d2",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796893980541,
+      "undone": false
+    },
+    {
+      "_id": "3c1d2384-7a21-4bc3-a364-a8e819554a26",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796893984131,
+      "undone": false
+    },
+    {
+      "_id": "23538894-1c0a-4c7e-90c9-0776a8db328b",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796893990417,
+      "undone": false
+    },
+    {
+      "_id": "0d670768-729f-4256-9077-23f473da4e91",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796893996982,
+      "undone": false
+    },
+    {
+      "_id": "e9c6161f-f589-40df-9863-1c13c0c0e54f",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796894002145,
+      "undone": false
+    },
+    {
+      "_id": "97307245-86a9-4cee-94d6-5b5ee7ff6a33",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796894004610,
+      "undone": false
+    },
+    {
+      "_id": "cfd3f955-bd18-475f-ae88-3ee782ea7452",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796894007944,
+      "undone": true
+    },
+    {
+      "_id": "14359da9-4b73-4aa0-b2f5-e79e3f7e93e8",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796894015418,
+      "undone": false
+    },
+    {
+      "_id": "d88deabb-376c-4d45-b5c7-d5dc7ee2664e",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796894019194,
+      "undone": false
+    },
+    {
+      "_id": "db01de27-6beb-4d58-9c41-dc0315b08025",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796894023143,
+      "undone": false
+    },
+    {
+      "_id": "0257e5a2-cea9-4089-810d-14597909aca8",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796894025585,
+      "undone": false
+    },
+    {
+      "_id": "c2e386a0-5412-435c-8dbc-412ecc106125",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796894029359,
+      "undone": false
+    },
+    {
+      "_id": "1bf7bf9f-9742-48d8-b973-5a68a43bd8f1",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796894033989,
+      "undone": false
+    },
+    {
+      "_id": "5163225b-0ae8-4c44-8816-fa08e695ac0f",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 17500,
+      "uid": "admin",
+      "createdAt": 1796894047985,
+      "undone": false
+    },
+    {
+      "_id": "f390e14d-e754-433b-ba30-f5064927b093",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 18000,
+      "uid": "admin",
+      "createdAt": 1796894050810,
+      "undone": false
+    },
+    {
+      "_id": "6a3aaad5-3f0d-486d-9827-49f9495e2144",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 18500,
+      "uid": "admin",
+      "createdAt": 1796894055154,
+      "undone": false
+    },
+    {
+      "_id": "eac64f67-5964-43b2-a834-e2cd5f291f59",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 19000,
+      "uid": "admin",
+      "createdAt": 1796894058763,
+      "undone": false
+    },
+    {
+      "_id": "a70a9a65-bdb7-4c25-99bc-09836d2c1be7",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 19500,
+      "uid": "admin",
+      "createdAt": 1796894075793,
+      "undone": false
+    },
+    {
+      "_id": "dd114c11-c1b5-4665-83da-741360dbd18b",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 20000,
+      "uid": "admin",
+      "createdAt": 1796894092725,
+      "undone": false
+    },
+    {
+      "_id": "d748b1b1-a71c-47f3-bd4b-198c611f9b5b",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 20500,
+      "uid": "admin",
+      "createdAt": 1796894096605,
+      "undone": false
+    },
+    {
+      "_id": "e04033cf-937c-4c00-9ed0-cc0f8adae7fd",
+      "playerId": "player-kiran",
+      "teamId": "team-a",
+      "amount": 21000,
+      "uid": "admin",
+      "createdAt": 1796894099851,
+      "undone": false
+    },
+    {
+      "_id": "805a0a7e-37fa-4932-873d-2efcf956dbe5",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 21500,
+      "uid": "admin",
+      "createdAt": 1796894108056,
+      "undone": false
+    },
+    {
+      "_id": "264693f3-7560-4f28-90b4-38a5a83406ff",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 22000,
+      "uid": "admin",
+      "createdAt": 1796894110522,
+      "undone": false
+    },
+    {
+      "_id": "f60c1955-d795-4336-8291-35a20781f594",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 22500,
+      "uid": "admin",
+      "createdAt": 1796894116049,
+      "undone": false
+    },
+    {
+      "_id": "693e78cb-3b99-4f5d-9b78-d8fa656a5882",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 23000,
+      "uid": "admin",
+      "createdAt": 1796894119921,
+      "undone": false
+    },
+    {
+      "_id": "912ad0ff-478c-4cd8-8e2c-a3b3a173d3ef",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 23500,
+      "uid": "admin",
+      "createdAt": 1796894126079,
+      "undone": false
+    },
+    {
+      "_id": "18fa4b13-ed4f-4569-b966-a515dca58d43",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 24000,
+      "uid": "admin",
+      "createdAt": 1796894131173,
+      "undone": false
+    },
+    {
+      "_id": "160657c4-799e-4948-a6d6-cccf3f36c7c9",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 24500,
+      "uid": "admin",
+      "createdAt": 1796894137475,
+      "undone": false
+    },
+    {
+      "_id": "c989d8bb-6dd4-49f8-a1dc-b4b06ba749be",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 25000,
+      "uid": "admin",
+      "createdAt": 1796894143637,
+      "undone": false
+    },
+    {
+      "_id": "c40dcf27-cf21-4bf7-890b-cdd00fa99235",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 25500,
+      "uid": "admin",
+      "createdAt": 1796894147282,
+      "undone": false
+    },
+    {
+      "_id": "9ad8eab8-0b4a-4a05-b569-517177e334c5",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 26000,
+      "uid": "admin",
+      "createdAt": 1796894171152,
+      "undone": false
+    },
+    {
+      "_id": "bbd78c1a-90cf-442c-8011-49feb7ce1043",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 26500,
+      "uid": "admin",
+      "createdAt": 1796894175829,
+      "undone": false
+    },
+    {
+      "_id": "8a8b3106-31af-4f0a-98bd-d8e6d442da33",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 27000,
+      "uid": "admin",
+      "createdAt": 1796894180178,
+      "undone": false
+    },
+    {
+      "_id": "20a63947-4f3a-46c3-8caf-0b744b9b0084",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 27500,
+      "uid": "admin",
+      "createdAt": 1796894183344,
+      "undone": false
+    },
+    {
+      "_id": "deafd5a7-a10e-4e0f-a96c-10a4c7cc0754",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 28000,
+      "uid": "admin",
+      "createdAt": 1796894188381,
+      "undone": false
+    },
+    {
+      "_id": "67309dae-5757-4d77-9eb5-51e6586b6d57",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 28500,
+      "uid": "admin",
+      "createdAt": 1796894194135,
+      "undone": false
+    },
+    {
+      "_id": "faa5bd90-e268-4719-82ae-dbe3348f9da3",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 29000,
+      "uid": "admin",
+      "createdAt": 1796894200240,
+      "undone": false
+    },
+    {
+      "_id": "431ebe21-3a9e-4e24-85b6-d7822b4cfeca",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 29500,
+      "uid": "admin",
+      "createdAt": 1796894206403,
+      "undone": false
+    },
+    {
+      "_id": "947ca47b-2421-4b1f-8294-0973ca1af244",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 30000,
+      "uid": "admin",
+      "createdAt": 1796894210417,
+      "undone": false
+    },
+    {
+      "_id": "9e110d78-8033-4473-921d-920d8ebd8be5",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 30500,
+      "uid": "admin",
+      "createdAt": 1796894214254,
+      "undone": false
+    },
+    {
+      "_id": "c249eb1a-c2c5-43de-af64-1c182598335c",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 31000,
+      "uid": "admin",
+      "createdAt": 1796894228364,
+      "undone": false
+    },
+    {
+      "_id": "ee63effb-b13e-4678-8a67-e8ed968ca77c",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 31500,
+      "uid": "admin",
+      "createdAt": 1796894238128,
+      "undone": false
+    },
+    {
+      "_id": "f1942f40-1658-43d2-b2ad-a876be9c236d",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 32000,
+      "uid": "admin",
+      "createdAt": 1796894241292,
+      "undone": false
+    },
+    {
+      "_id": "080d964d-5eb1-4445-93b8-85054cc63319",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 32500,
+      "uid": "admin",
+      "createdAt": 1796894246554,
+      "undone": false
+    },
+    {
+      "_id": "286f8364-a786-44b3-9f04-e15bdac9e98c",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 33000,
+      "uid": "admin",
+      "createdAt": 1796894250424,
+      "undone": false
+    },
+    {
+      "_id": "92574e6c-29a9-424b-b0c6-7a4118a40067",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 33500,
+      "uid": "admin",
+      "createdAt": 1796894270239,
+      "undone": false
+    },
+    {
+      "_id": "b4f7caf2-1ca3-49ee-8d3f-4ac77864c27c",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 34000,
+      "uid": "admin",
+      "createdAt": 1796894281668,
+      "undone": false
+    },
+    {
+      "_id": "5f631c6d-b1d3-4b12-b766-7c73c85e557a",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 34500,
+      "uid": "admin",
+      "createdAt": 1796894308470,
+      "undone": false
+    },
+    {
+      "_id": "bfbca6ac-f1a3-4d18-9a8c-98a1f028505e",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 35000,
+      "uid": "admin",
+      "createdAt": 1796894311352,
+      "undone": false
+    },
+    {
+      "_id": "5cfe456b-7462-4962-a17f-da27fd9b68e3",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 35500,
+      "uid": "admin",
+      "createdAt": 1796894326633,
+      "undone": false
+    },
+    {
+      "_id": "77bba06c-4f12-4fd9-9c9c-f16093a35fa2",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 36000,
+      "uid": "admin",
+      "createdAt": 1796894330409,
+      "undone": false
+    },
+    {
+      "_id": "4dafd41a-8337-4ab9-bace-48ba45b156ab",
+      "playerId": "player-kiran",
+      "teamId": "team-b",
+      "amount": 36500,
+      "uid": "admin",
+      "createdAt": 1796894334555,
+      "undone": false
+    },
+    {
+      "_id": "5907552a-0f01-486a-902a-e7f9e95a09f2",
+      "playerId": "player-kiran",
+      "teamId": "team-c",
+      "amount": 37000,
+      "uid": "admin",
+      "createdAt": 1796894352535,
+      "undone": true
+    },
+    {
+      "_id": "e953534b-6e93-4eff-812a-d7133cdc5235",
+      "playerId": "player-ameen",
+      "teamId": "team-a",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894394401,
+      "undone": false
+    },
+    {
+      "_id": "04899ffa-4dac-4ba2-85e3-1871a29f60f0",
+      "playerId": "player-riyas",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894412157,
+      "undone": false
+    },
+    {
+      "_id": "b85aab34-0881-4e34-8162-19d6b5cafc33",
+      "playerId": "player-ajnas",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894450409,
+      "undone": false
+    },
+    {
+      "_id": "031cb7b1-41a8-4f7b-a221-49c6497f5954",
+      "playerId": "player-ajnas",
+      "teamId": "team-b",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796894488755,
+      "undone": false
+    },
+    {
+      "_id": "d6ab6232-7eff-4991-bf5f-fd220a241e0e",
+      "playerId": "player-ajnas",
+      "teamId": "team-c",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796894525736,
+      "undone": false
+    },
+    {
+      "_id": "447dffcf-e4c7-4de7-a231-4fe23ebe47d1",
+      "playerId": "player-ajnas",
+      "teamId": "team-b",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796894542509,
+      "undone": false
+    },
+    {
+      "_id": "bf774944-b84b-477d-8fb2-318e2dd570d8",
+      "playerId": "player-ajnas",
+      "teamId": "team-c",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796894562120,
+      "undone": false
+    },
+    {
+      "_id": "4f1fb7e0-bc91-472c-97ca-8f3758e9c26f",
+      "playerId": "player-ajnas",
+      "teamId": "team-b",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796894569344,
+      "undone": false
+    },
+    {
+      "_id": "6717a106-9578-4043-9e48-9e99c0d86d18",
+      "playerId": "player-ajnas",
+      "teamId": "team-c",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796894576551,
+      "undone": false
+    },
+    {
+      "_id": "ac1b6fef-0506-4f92-bcf5-0e950d091305",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894621008,
+      "undone": false
+    },
+    {
+      "_id": "c14d180c-20c2-463d-8dc8-c26949383c8b",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796894625066,
+      "undone": false
+    },
+    {
+      "_id": "111ac192-13bb-4a72-bfdc-62debc302be1",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796894646323,
+      "undone": false
+    },
+    {
+      "_id": "da2b0eb8-b6c0-4226-88a4-7d0697c7b1b1",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796894661410,
+      "undone": false
+    },
+    {
+      "_id": "e8bdb896-d582-40eb-87e6-d051ec3be6de",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796894685981,
+      "undone": false
+    },
+    {
+      "_id": "79cab672-8133-4a53-a11f-a7c8878a8006",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796894706987,
+      "undone": false
+    },
+    {
+      "_id": "c9b242bd-fda3-40af-9660-fe155fc52b4b",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796894715160,
+      "undone": false
+    },
+    {
+      "_id": "f05cd6f2-97e3-4687-871a-1a931c91c6bf",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796894720024,
+      "undone": false
+    },
+    {
+      "_id": "02cd9a80-8f5e-4914-9e51-e3da27af8fe2",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796894724345,
+      "undone": false
+    },
+    {
+      "_id": "ab9927b7-a364-4374-a20b-e19ea1467d8d",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796894729969,
+      "undone": false
+    },
+    {
+      "_id": "6d551e8f-6286-4040-af0a-64f5d770ad24",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796894733316,
+      "undone": false
+    },
+    {
+      "_id": "5e27eb75-c8a1-45b2-b552-ee4a8706e163",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796894738064,
+      "undone": false
+    },
+    {
+      "_id": "78617564-64b7-4dfe-8e87-b318ddfdc917",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796894742515,
+      "undone": false
+    },
+    {
+      "_id": "bf7308a3-6a8c-464f-bf28-44ba334f171b",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796894746507,
+      "undone": false
+    },
+    {
+      "_id": "c0ba5097-e9b4-46aa-a7be-ebc6e52bf625",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796894770343,
+      "undone": false
+    },
+    {
+      "_id": "38cafe0b-5e73-43eb-a3cd-92c1e20dd4bb",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796894775167,
+      "undone": false
+    },
+    {
+      "_id": "a79f2e29-1e29-4651-a9f1-3bc96fd9012c",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796894781052,
+      "undone": false
+    },
+    {
+      "_id": "52680707-488c-4917-a3a1-ba0889587b36",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796894784842,
+      "undone": false
+    },
+    {
+      "_id": "75d3563a-1548-4167-9c4d-29d31816e774",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796894788184,
+      "undone": false
+    },
+    {
+      "_id": "e6dfe106-5e53-4e62-a61e-87a80b9a8919",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796894792297,
+      "undone": false
+    },
+    {
+      "_id": "991fbe73-1f93-4980-90d4-3f9bbcd61f65",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796894794698,
+      "undone": false
+    },
+    {
+      "_id": "db25bcca-22c5-41de-83a0-6ad033b2778c",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796894799111,
+      "undone": false
+    },
+    {
+      "_id": "15d44867-9dbe-41be-abc3-3cbd8bf25154",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796894803332,
+      "undone": false
+    },
+    {
+      "_id": "63653d26-5b48-4f38-a88c-41964a617318",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796894810364,
+      "undone": false
+    },
+    {
+      "_id": "20b3f601-ff14-42ac-9988-46d18f0e5607",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796894813809,
+      "undone": false
+    },
+    {
+      "_id": "d0f9bc85-8f0f-4a7b-929a-f5eb85cad64a",
+      "playerId": "player-jyothish",
+      "teamId": "team-b",
+      "amount": 17500,
+      "uid": "admin",
+      "createdAt": 1796894817186,
+      "undone": false
+    },
+    {
+      "_id": "86903c36-0840-420a-9169-8298cb37768b",
+      "playerId": "player-jyothish",
+      "teamId": "team-a",
+      "amount": 18000,
+      "uid": "admin",
+      "createdAt": 1796894820819,
+      "undone": false
+    },
+    {
+      "_id": "d22dc973-dc95-4958-bb24-cf47f0246519",
+      "playerId": "player-fuad",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894831344,
+      "undone": false
+    },
+    {
+      "_id": "444e1a2b-57e0-4a2e-b4ce-1a0f730e4abd",
+      "playerId": "player-jinan",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796894935814,
+      "undone": false
+    },
+    {
+      "_id": "f0c50a08-b938-4fe0-bb37-671ae0e67161",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796894942685,
+      "undone": false
+    },
+    {
+      "_id": "f715e415-8164-4962-8b75-8247bc80ee92",
+      "playerId": "player-jinan",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796894958897,
+      "undone": false
+    },
+    {
+      "_id": "1b5a1a09-2d4c-4bf5-954e-e80d1324cf40",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796894975124,
+      "undone": false
+    },
+    {
+      "_id": "13c9b602-a44c-4172-ac65-c8a388e00d77",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796894978829,
+      "undone": false
+    },
+    {
+      "_id": "48f5dfbf-e76b-4601-a4c5-b2e088cebd76",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796894987242,
+      "undone": false
+    },
+    {
+      "_id": "8a4ce5a0-346f-49b9-97b3-fa56dd6dfed7",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796894991681,
+      "undone": false
+    },
+    {
+      "_id": "b003ddc1-4935-45b6-98fc-6d12ce3be07a",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796895007251,
+      "undone": false
+    },
+    {
+      "_id": "9d2a6897-5be0-4829-8e19-ea4c656582c6",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796895011262,
+      "undone": false
+    },
+    {
+      "_id": "ec5db623-ed91-4580-8d0a-be170c9f9d49",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796895014951,
+      "undone": false
+    },
+    {
+      "_id": "b5c2e8c8-3654-4870-8bbf-dcf907c3e256",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796895018904,
+      "undone": false
+    },
+    {
+      "_id": "f548411d-deb9-4b28-9e49-035d3d8bf491",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796895022496,
+      "undone": false
+    },
+    {
+      "_id": "c26b9de2-90c4-4d60-8bd9-d5975054e39d",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796895030761,
+      "undone": false
+    },
+    {
+      "_id": "f730bc66-a867-4e02-a297-648a49b506e5",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796895037081,
+      "undone": false
+    },
+    {
+      "_id": "6a725b8d-f51b-4311-82e0-05b7ce84ae50",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796895039397,
+      "undone": false
+    },
+    {
+      "_id": "b6bc9028-06f3-420b-9119-6e65264d7840",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796895049816,
+      "undone": false
+    },
+    {
+      "_id": "db80a44a-6c45-44f5-9c55-827b7724d804",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796895065273,
+      "undone": false
+    },
+    {
+      "_id": "774802da-501a-49a4-8f15-219fe88fb5fc",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796895075773,
+      "undone": false
+    },
+    {
+      "_id": "ea5587de-c015-401b-9ee8-ed8c816bd5b0",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796895081287,
+      "undone": false
+    },
+    {
+      "_id": "aefb7538-2c22-4df5-a247-de074004a2a1",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796895083899,
+      "undone": false
+    },
+    {
+      "_id": "4ef3afc5-2101-46ce-beb1-9188fbdc1707",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796895087383,
+      "undone": false
+    },
+    {
+      "_id": "6ba0eaaa-df20-4797-8efc-2980b643331e",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796895090004,
+      "undone": false
+    },
+    {
+      "_id": "d22bff48-a786-45d8-b231-8309d68d6557",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796895094053,
+      "undone": false
+    },
+    {
+      "_id": "566bc323-a94d-4b3d-b2df-39f2bc8f3135",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796895096573,
+      "undone": false
+    },
+    {
+      "_id": "7cdc3e14-852a-41ab-ba90-083504cc6a57",
+      "playerId": "player-jinan",
+      "teamId": "team-b",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796895111185,
+      "undone": false
+    },
+    {
+      "_id": "ce867338-8526-4e82-bf2c-85927409b13f",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 17500,
+      "uid": "admin",
+      "createdAt": 1796895119475,
+      "undone": false
+    },
+    {
+      "_id": "bc9c762b-7d88-4557-b3f6-6ebbceaa3948",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 18000,
+      "uid": "admin",
+      "createdAt": 1796895126190,
+      "undone": false
+    },
+    {
+      "_id": "6ca5c2b4-00d8-459b-98ba-4df8b968c14b",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 18500,
+      "uid": "admin",
+      "createdAt": 1796895129375,
+      "undone": false
+    },
+    {
+      "_id": "d2511ff9-b035-4bae-a00f-8cb0344d801e",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 19000,
+      "uid": "admin",
+      "createdAt": 1796895133369,
+      "undone": false
+    },
+    {
+      "_id": "96ff21d0-4b47-407d-b943-882a69c68883",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 19500,
+      "uid": "admin",
+      "createdAt": 1796895136443,
+      "undone": false
+    },
+    {
+      "_id": "f0e9f19e-0dcf-49ef-a76a-3deed5ed6e7a",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 20000,
+      "uid": "admin",
+      "createdAt": 1796895140359,
+      "undone": false
+    },
+    {
+      "_id": "80922f74-3968-4836-afaf-f9d168e5796e",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 20500,
+      "uid": "admin",
+      "createdAt": 1796895144012,
+      "undone": false
+    },
+    {
+      "_id": "08621284-ab86-4773-896a-8451707cacd8",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 21000,
+      "uid": "admin",
+      "createdAt": 1796895147800,
+      "undone": false
+    },
+    {
+      "_id": "1e8af089-6fa3-41a6-b107-ea02850a0638",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 21500,
+      "uid": "admin",
+      "createdAt": 1796895150968,
+      "undone": false
+    },
+    {
+      "_id": "c3cf75b1-103c-42c1-bba4-ccb6a2359305",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 22000,
+      "uid": "admin",
+      "createdAt": 1796895154173,
+      "undone": false
+    },
+    {
+      "_id": "660bbb3a-c080-4548-83d1-08e958c49aae",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 22500,
+      "uid": "admin",
+      "createdAt": 1796895157962,
+      "undone": false
+    },
+    {
+      "_id": "1734559f-ca33-41af-ad38-ef7f4a98d9f2",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 23000,
+      "uid": "admin",
+      "createdAt": 1796895165340,
+      "undone": false
+    },
+    {
+      "_id": "19d81dcd-f0eb-4f5e-96a2-213df0dc21a3",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 23500,
+      "uid": "admin",
+      "createdAt": 1796895168899,
+      "undone": false
+    },
+    {
+      "_id": "87e946a9-3b32-4d0a-8a5f-81de736b8253",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 24000,
+      "uid": "admin",
+      "createdAt": 1796895173953,
+      "undone": false
+    },
+    {
+      "_id": "ca2c5752-babf-40db-921f-2d8e6c021982",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 24500,
+      "uid": "admin",
+      "createdAt": 1796895182459,
+      "undone": false
+    },
+    {
+      "_id": "b2b55080-e2fd-4900-93e9-350ccd0e13b6",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 25000,
+      "uid": "admin",
+      "createdAt": 1796895186296,
+      "undone": false
+    },
+    {
+      "_id": "f9c5ef52-7baa-4c43-9af7-a653b449a04f",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 25500,
+      "uid": "admin",
+      "createdAt": 1796895189833,
+      "undone": false
+    },
+    {
+      "_id": "28eea33f-7b4a-454f-b700-0c9dcb60dbf8",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 26000,
+      "uid": "admin",
+      "createdAt": 1796895196767,
+      "undone": false
+    },
+    {
+      "_id": "b67285ea-9e08-4efb-bb00-d1363eacd208",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 26500,
+      "uid": "admin",
+      "createdAt": 1796895200158,
+      "undone": false
+    },
+    {
+      "_id": "50451917-559a-46b0-8d39-b4c1e8d5ec36",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 27000,
+      "uid": "admin",
+      "createdAt": 1796895203929,
+      "undone": false
+    },
+    {
+      "_id": "4194dd69-ccc0-4971-a5cf-bc61aadb181d",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 27500,
+      "uid": "admin",
+      "createdAt": 1796895206940,
+      "undone": false
+    },
+    {
+      "_id": "68873423-fa5c-4089-90cf-2bc2bb125273",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 28000,
+      "uid": "admin",
+      "createdAt": 1796895210286,
+      "undone": false
+    },
+    {
+      "_id": "170cf1b0-eab4-4049-b10d-e6a969438d4c",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 28500,
+      "uid": "admin",
+      "createdAt": 1796895216202,
+      "undone": false
+    },
+    {
+      "_id": "7d150bb6-59eb-4e3f-add1-6ca1964ec70d",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 29000,
+      "uid": "admin",
+      "createdAt": 1796895224963,
+      "undone": false
+    },
+    {
+      "_id": "becd5e92-6d43-408e-a3ea-c7c3d4f8921e",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 29500,
+      "uid": "admin",
+      "createdAt": 1796895227638,
+      "undone": false
+    },
+    {
+      "_id": "6f3426cb-82d4-4d33-b9af-6b00757b7e56",
+      "playerId": "player-jinan",
+      "teamId": "team-a",
+      "amount": 30000,
+      "uid": "admin",
+      "createdAt": 1796895232159,
+      "undone": false
+    },
+    {
+      "_id": "0994b04c-d823-4125-977c-36417a22dc8d",
+      "playerId": "player-jinan",
+      "teamId": "team-c",
+      "amount": 30500,
+      "uid": "admin",
+      "createdAt": 1796895237858,
+      "undone": false
+    },
+    {
+      "_id": "bffec576-5af7-4e4f-909d-7878f7b23836",
+      "playerId": "player-cheriyan",
+      "teamId": "team-a",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895245515,
+      "undone": true
+    },
+    {
+      "_id": "73faf966-ce5c-4b98-9a09-ff8362bce5d1",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895273046,
+      "undone": false
+    },
+    {
+      "_id": "0fb25324-8d1e-4282-92a1-471759d28247",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 5500,
+      "uid": "admin",
+      "createdAt": 1796895275461,
+      "undone": false
+    },
+    {
+      "_id": "7b9493ca-e673-49af-a6e4-f7131f421ed9",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 6000,
+      "uid": "admin",
+      "createdAt": 1796895278287,
+      "undone": false
+    },
+    {
+      "_id": "5516a976-4fe8-48af-8d85-a17ba3359131",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 6500,
+      "uid": "admin",
+      "createdAt": 1796895299907,
+      "undone": false
+    },
+    {
+      "_id": "18e8beb3-1759-470c-a64c-9aaf18aa66e8",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 7000,
+      "uid": "admin",
+      "createdAt": 1796895304053,
+      "undone": false
+    },
+    {
+      "_id": "04e5623c-ea5b-456c-a439-756a07d429cd",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 7500,
+      "uid": "admin",
+      "createdAt": 1796895321315,
+      "undone": false
+    },
+    {
+      "_id": "7f054f5d-df53-41d8-8110-ac2b251d0834",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 8000,
+      "uid": "admin",
+      "createdAt": 1796895327210,
+      "undone": false
+    },
+    {
+      "_id": "2d56a956-dd58-4136-aff8-2468f23a5837",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 8500,
+      "uid": "admin",
+      "createdAt": 1796895333429,
+      "undone": false
+    },
+    {
+      "_id": "eabe5744-aa54-418d-981b-c080c7ed0a81",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 9000,
+      "uid": "admin",
+      "createdAt": 1796895337326,
+      "undone": false
+    },
+    {
+      "_id": "82dbe9c6-e420-48c8-9f2b-6e6ab76fa3ba",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 9500,
+      "uid": "admin",
+      "createdAt": 1796895343655,
+      "undone": false
+    },
+    {
+      "_id": "90c7c136-357a-4c55-94c5-7c46d49acb8b",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 10000,
+      "uid": "admin",
+      "createdAt": 1796895347643,
+      "undone": false
+    },
+    {
+      "_id": "3ca7802f-6448-41db-8cb6-8844a4d808ea",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 10500,
+      "uid": "admin",
+      "createdAt": 1796895352513,
+      "undone": false
+    },
+    {
+      "_id": "a27497c2-7c23-4b82-b88a-65a514cfa7cc",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 11000,
+      "uid": "admin",
+      "createdAt": 1796895356666,
+      "undone": false
+    },
+    {
+      "_id": "adad5393-e79a-44ec-aa80-9463b5aa84aa",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 11500,
+      "uid": "admin",
+      "createdAt": 1796895371062,
+      "undone": false
+    },
+    {
+      "_id": "ea44a90d-197d-4f01-b697-089249565cef",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 12000,
+      "uid": "admin",
+      "createdAt": 1796895374240,
+      "undone": false
+    },
+    {
+      "_id": "5c80b42f-6d64-4eb7-b8cb-94d7451c95b4",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 12500,
+      "uid": "admin",
+      "createdAt": 1796895377425,
+      "undone": false
+    },
+    {
+      "_id": "e486163a-d454-4b9a-b5c9-684aa5e037d5",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 13000,
+      "uid": "admin",
+      "createdAt": 1796895381930,
+      "undone": false
+    },
+    {
+      "_id": "460e1646-418f-4e8c-9d92-8577f5900ca3",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 13500,
+      "uid": "admin",
+      "createdAt": 1796895385018,
+      "undone": false
+    },
+    {
+      "_id": "40ac72c3-ccf2-4a87-bfd2-6029c9c3d3a9",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 14000,
+      "uid": "admin",
+      "createdAt": 1796895387374,
+      "undone": false
+    },
+    {
+      "_id": "0f0940dc-2685-42ef-9af5-4b97f370296d",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 14500,
+      "uid": "admin",
+      "createdAt": 1796895389781,
+      "undone": false
+    },
+    {
+      "_id": "d7e10440-9196-487f-9839-cbbec99f63e1",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 15000,
+      "uid": "admin",
+      "createdAt": 1796895396290,
+      "undone": false
+    },
+    {
+      "_id": "85d782f7-07fb-42ef-ac69-be961956016b",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 15500,
+      "uid": "admin",
+      "createdAt": 1796895406460,
+      "undone": false
+    },
+    {
+      "_id": "1741dde0-5c63-478c-a4ce-2c162885b23c",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 16000,
+      "uid": "admin",
+      "createdAt": 1796895409457,
+      "undone": false
+    },
+    {
+      "_id": "071a2bc5-42b1-4aea-a53c-011e87c5c79b",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 16500,
+      "uid": "admin",
+      "createdAt": 1796895427606,
+      "undone": false
+    },
+    {
+      "_id": "5c946953-4b5e-4e43-987d-9d57d961da51",
+      "playerId": "player-savad",
+      "teamId": "team-b",
+      "amount": 17000,
+      "uid": "admin",
+      "createdAt": 1796895431190,
+      "undone": false
+    },
+    {
+      "_id": "fcf8399d-127f-40b1-b340-99dbc72f42d0",
+      "playerId": "player-savad",
+      "teamId": "team-a",
+      "amount": 17500,
+      "uid": "admin",
+      "createdAt": 1796895435318,
+      "undone": false
+    },
+    {
+      "_id": "2fe90832-9ff2-4720-86ab-c30a09eaf22f",
+      "playerId": "player-cheriyan",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895442771,
+      "undone": false
+    },
+    {
+      "_id": "a06c94b0-c6ca-4efb-94f1-77f2af6948fc",
+      "playerId": "player-asim",
+      "teamId": "team-b",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895493907,
+      "undone": false
+    },
+    {
+      "_id": "d3d434a3-282b-429f-a408-6cad8c82d99b",
+      "playerId": "player-akhil",
+      "teamId": "team-c",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895531887,
+      "undone": false
+    },
+    {
+      "_id": "d6337fc9-043f-4582-8148-85c1aff7a803",
+      "playerId": "player-abhijith",
+      "teamId": "team-a",
+      "amount": 5000,
+      "uid": "admin",
+      "createdAt": 1796895570568,
+      "undone": false
+    }
+  ],
+  "matches": [
+    {
+      "_id": "match-1",
+      "matchNo": 1,
+      "label": "Match 1",
+      "stage": "league",
+      "date": "Thu, 17 Dec",
+      "time": "",
+      "venue": "Strikers Mud Court",
+      "homeTeamId": "team-a",
+      "awayTeamId": "team-b",
+      "homePlaceholder": null,
+      "awayPlaceholder": null,
+      "oversPerInnings": 6,
+      "maxOversPerBowler": 2,
+      "status": "upcoming",
+      "innings": [],
+      "result": null,
+      "updatedAt": 1796891972970
+    },
+    {
+      "_id": "match-3",
+      "matchNo": 3,
+      "label": "Match 3",
+      "stage": "league",
+      "date": "Thu, 17 Dec",
+      "time": "",
+      "venue": "Strikers Mud Court",
+      "homeTeamId": "team-c",
+      "awayTeamId": "team-a",
+      "homePlaceholder": null,
+      "awayPlaceholder": null,
+      "oversPerInnings": 6,
+      "maxOversPerBowler": 2,
+      "status": "upcoming",
+      "innings": [],
+      "result": null,
+      "updatedAt": 1796891973029
+    },
+    {
+      "_id": "final",
+      "matchNo": 5,
+      "label": "Final",
+      "stage": "final",
+      "date": "Thu, 17 Dec",
+      "time": "",
+      "venue": "Strikers Mud Court",
+      "homeTeamId": null,
+      "awayTeamId": null,
+      "homePlaceholder": "1st",
+      "awayPlaceholder": "Semi-final winner",
+      "oversPerInnings": 6,
+      "maxOversPerBowler": 2,
+      "status": "upcoming",
+      "innings": [],
+      "result": null,
+      "updatedAt": 1796891973091
+    },
+    {
+      "_id": "match-2",
+      "matchNo": 2,
+      "label": "Match 2",
+      "stage": "league",
+      "date": "Thu, 17 Dec",
+      "time": "",
+      "venue": "Strikers Mud Court",
+      "homeTeamId": "team-b",
+      "awayTeamId": "team-c",
+      "homePlaceholder": null,
+      "awayPlaceholder": null,
+      "oversPerInnings": 6,
+      "maxOversPerBowler": 2,
+      "status": "upcoming",
+      "innings": [],
+      "result": null,
+      "updatedAt": 1796891973000
+    },
+    {
+      "_id": "semi",
+      "matchNo": 4,
+      "label": "Semi-final",
+      "stage": "semi",
+      "date": "Thu, 17 Dec",
+      "time": "",
+      "venue": "Strikers Mud Court",
+      "homeTeamId": null,
+      "awayTeamId": null,
+      "homePlaceholder": "2nd",
+      "awayPlaceholder": "3rd",
+      "oversPerInnings": 6,
+      "maxOversPerBowler": 2,
+      "status": "upcoming",
+      "innings": [],
+      "result": null,
+      "updatedAt": 1796891973060
+    }
+  ]
+}
