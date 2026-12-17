@@ -32,7 +32,7 @@ export function TeamsGrid({ teams, players }: { teams: Team[]; players?: Player[
               <p className="mt-1 text-mist">
                 Captain: <span className="font-semibold text-white">{team.captain || "[Captain]"}</span>
               </p>
-              <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-accent">
+              <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-cream">
                 View squad
                 <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>

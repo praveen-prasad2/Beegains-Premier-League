@@ -60,7 +60,7 @@ export default async function AdminHome() {
             <h2 id="matches-title" className="font-display text-xl font-extrabold uppercase italic text-white">
               Matches
             </h2>
-            <Link href="/admin/scoring" className="text-sm font-semibold text-accent hover:underline">
+            <Link href="/admin/scoring" className="text-sm font-semibold text-cream hover:underline">
               All scoring
             </Link>
           </div>
@@ -109,11 +109,11 @@ function Tile({
   return (
     <div className="flex flex-col rounded-[var(--radius-card)] bg-royal p-5">
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-lilac">
-        <Icon className="size-4 text-accent" aria-hidden /> {label}
+        <Icon className="size-4 text-cream" aria-hidden /> {label}
       </p>
       <p className="mt-2 truncate font-heading text-3xl text-white">{value}</p>
       <div className="mt-2 flex-1">{children}</div>
-      <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start rounded font-semibold text-accent hover:underline">
+      <Link href={href} className="mt-4 inline-flex min-h-11 items-center gap-1.5 self-start rounded font-semibold text-cream hover:underline">
         {action} <ArrowRight className="size-4" aria-hidden />
       </Link>
     </div>

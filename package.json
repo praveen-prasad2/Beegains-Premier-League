@@ -12,8 +12,9 @@
     "test:watch": "vitest",
     "seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
     "seed:reset": "node --env-file=.env.local --import tsx scripts/seed.ts --reset",
-    "demo": "node --env-file=.env.local --import tsx scripts/demo-data.ts",
-    "demo:clear": "node --env-file=.env.local --import tsx scripts/demo-data.ts --clear",
+    "demo": "node --env-file=.env.local --env-file=.env.demo --import tsx scripts/demo-data.ts",
+    "demo:clear": "node --env-file=.env.local --env-file=.env.demo --import tsx scripts/demo-data.ts --clear",
+    "demo:site": "node --env-file=.env.demo node_modules/next/dist/bin/next dev -p 3001",
     "set-role": "node --env-file=.env.local --import tsx scripts/set-role.ts"
   },
   "dependencies": {

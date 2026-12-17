@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bowlingStatus, chaseInfo, isFreeHit, thisOver, validateBall } from "@/lib/scoring";
-import { battingPoints, bowlingPoints, computePlayerStats, matchRatings, pressureIndex, wicketValue } from "@/lib/ratings";
+import { battingPoints, bowlingPoints, computePlayerStats, matchAwards, matchRatings, pressureIndex, wicketValue } from "@/lib/ratings";
 import type { BallEvent, Innings, Match } from "@/types";
 
 let n = 0;
@@ -113,7 +113,7 @@ describe("MVP ratings", () => {
 
   it("fielding: 20% of the wicket for a catch, the full value for a run out", () => {
     const m = {
-      status: "live", oversPerInnings: 6, result: null,
+      stage: "league", status: "live", oversPerInnings: 6, result: null,
       innings: [inn([
         ball({ runs: 4 }),
         ball({ wicket: { kind: "caught", playerOut: "A", fielder: "F" } }),
@@ -125,6 +125,28 @@ describe("MVP ratings", () => {
     expect(stats.find((s) => s.name === "F")).toMatchObject({ catches: 1, fielding: 0.5 }); // opener: 2.5 * 20%
     expect(stats.find((s) => s.name === "R")).toMatchObject({ runOuts: 1, fielding: 2.5 });
     expect(stats.find((s) => s.name === "X")).toMatchObject({ wickets: 1 });
+  });
+
+  it("match awards: MVP, best batter, bowler and fielder once there is a result", () => {
+    const first = { ...inn([ball({ runs: 6 }), ball({ wicket: { kind: "caught", playerOut: "A", fielder: "F" } })]), closed: true };
+    const second: Innings = { ...inn([ball({ batter: "P", nonStriker: "Q", bowler: "A", runs: 4 }), ball({ batter: "P", nonStriker: "Q", bowler: "A", runs: 4 })]), battingTeamId: "t2", bowlingTeamId: "t1", closed: true };
+    const m = { stage: "final", status: "completed", oversPerInnings: 6, result: { winnerTeamId: "t2", text: "", noResult: false }, innings: [first, second] } as unknown as Match;
+    const awards = matchAwards(m);
+    expect(awards.map((a) => a.key)).toEqual(["mvp", "batter", "bowler", "fielder"]);
+    expect(awards[0]!.name).toBe(matchRatings(m).find((r) => r.playerOfMatch)!.name);
+    expect(awards[1]).toMatchObject({ name: "P", teamId: "t2", detail: "8* (2)" });
+    expect(awards[2]).toMatchObject({ name: "X", detail: "1/6 (0.2 ov)" });
+    expect(awards[3]).toMatchObject({ name: "F", detail: "1 catch" });
+    expect(matchAwards({ ...m, status: "live", result: null })).toEqual([]);
+    expect(matchAwards({ ...m, result: { winnerTeamId: null, text: "", noResult: true } })).toEqual([]);
+  });
+
+  it("season stats count league matches only, not the semi-final or final", () => {
+    const m = (stage: Match["stage"]) =>
+      ({ stage, status: "live", oversPerInnings: 6, result: null, innings: [inn([ball({ runs: 4 })])] }) as unknown as Match;
+    expect(computePlayerStats([m("semi"), m("final")])).toEqual([]);
+    const stats = computePlayerStats([m("league"), m("semi"), m("final")]);
+    expect(stats.find((s) => s.name === "A")).toMatchObject({ matches: 1, runs: 4 });
   });
 
   it("match impact rewards the winners, the winning hit and the player of the match", () => {

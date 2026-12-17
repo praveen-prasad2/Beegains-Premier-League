@@ -40,7 +40,7 @@ This loads:
 
 Re-running the seed resets auction results and draws the captains again.
 
-**Demo data (for checking the site):** `npm run demo` finishes the auction with sample prices and plays every match ball by ball (league, Semi-final, Final), so the points table, stats and scorecards fill up. `npm run demo:clear` undoes it: the auction goes back to the start (captains stay) and every match back to upcoming. Run `demo:clear` before match day.
+**Demo data (for trying out the site):** `npm run demo` copies the live teams, players and auction into a separate database (`bcl-season1-demo`, set in `.env.demo`) and plays every match there ball by ball. `npm run demo:site` runs the site on that copy at http://localhost:3001, and can run beside `npm run dev`. `npm run demo:clear` makes a fresh copy with every match upcoming, for practising scoring. The live database is only read.
 
 ## 3. Sign in
 

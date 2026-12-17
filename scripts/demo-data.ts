@@ -1,20 +1,21 @@
 /**
- * Demo data for checking the site before match day.
+ * Demo data for trying out the site, in a separate "-demo" database.
  *
- *   npm run demo         finish the auction with sample prices, then play every
- *                        match ball by ball (league, Semi-final, Final)
- *   npm run demo:clear   undo it: auction back to the start (captains stay),
- *                        every match back to "upcoming"
+ *   npm run demo         copy the live teams, players and auction into the demo
+ *                        database, then play every match ball by ball
+ *                        (league, Semi-final, Final)
+ *   npm run demo:clear   the same fresh copy, with every match back to "upcoming"
+ *   npm run demo:site    run the site on the demo database (port 3001)
  *
- * Teams, players, captains, fixtures' dates and venues are left alone.
+ * The live database is only ever read.
  * Every ball goes through the same law checks as the scoring console.
  */
-import { AUCTION_STATE_ID, COLLECTIONS, db, fromDocs, mongoClient } from "../lib/db";
-import { initialAuctionState, recomputeTeams } from "../lib/auction";
+import { COLLECTIONS, db, fromDocs, mongoClient } from "../lib/db";
+import { matchAwards } from "../lib/ratings";
 import { resolveKnockouts } from "../lib/knockouts";
 import { decideResult, isFreeHit, summarizeInnings, validateBall } from "../lib/scoring";
 import { SEASON } from "../lib/season";
-import type { AuctionState, BallEvent, Innings, Match, Player, Team, WicketKind } from "../types";
+import type { BallEvent, Innings, Match, Player, Team, WicketKind } from "../types";
 
 type Doc = { _id: string; [key: string]: unknown };
 
@@ -25,69 +26,30 @@ const rand = () => {
   return seed / 4294967296;
 };
 const pick = <T>(items: T[]): T => items[Math.floor(rand() * items.length)]!;
-const shuffle = <T>(items: T[]): T[] => {
-  const a = [...items];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
+/** Replace the demo database's content with a copy of the live one. */
+async function copyLive() {
+  const demo = await db();
+  const liveName = demo.databaseName.replace(/-demo$/, "");
+  if (liveName === demo.databaseName) {
+    throw new Error(`Refusing to write demo data to "${demo.databaseName}": the database name must end in "-demo".`);
   }
-  return a;
-};
+  const live = (await mongoClient()).db(liveName);
+  for (const name of Object.values(COLLECTIONS)) {
+    const docs = await live.collection<Doc>(name).find({}).toArray();
+    await demo.collection<Doc>(name).deleteMany({});
+    if (docs.length) await demo.collection<Doc>(name).insertMany(docs);
+  }
+  console.log(`Copied ${liveName} to ${demo.databaseName}.`);
+  return demo;
+}
 
 async function main() {
   const clear = process.argv.includes("--clear");
-  const d = await db();
+  const d = await copyLive();
   const players = fromDocs<Player>(await d.collection<Doc>(COLLECTIONS.players).find({}).toArray());
-  let teams = fromDocs<Team>(await d.collection<Doc>(COLLECTIONS.teams).find({}).toArray());
+  const teams = fromDocs<Team>(await d.collection<Doc>(COLLECTIONS.teams).find({}).toArray());
   const matches = fromDocs<Match>(await d.collection<Doc>(COLLECTIONS.matches).find({}).toArray()).sort((a, b) => a.matchNo - b.matchNo);
-  const state = (await d.collection<Doc>(COLLECTIONS.auction).findOne({ _id: AUCTION_STATE_ID })) as unknown as AuctionState | null;
 
-  // ------------------------------------------------------------ auction
-  const now = Date.now();
-  const updatedPlayers = players.map((p): Player => {
-    if (p.isIcon) return p;
-    return { ...p, status: "pending", soldToTeamId: null, soldPrice: null, acquiredBy: null, resolvedAt: null };
-  });
-  if (!clear) {
-    const draws = [...new Set(updatedPlayers.filter((p) => !p.isIcon).map((p) => p.draw))].sort((a, b) => a - b);
-    let t = now - draws.length * 3 * 60_000;
-    for (const draw of draws) {
-      const pot = shuffle(updatedPlayers.filter((p) => !p.isIcon && p.draw === draw));
-      const order = shuffle(teams.map((x) => x.id));
-      pot.forEach((p, i) => {
-        const teamId = order[i % order.length]!;
-        const price = p.basePrice + Math.floor(rand() * 13) * 500; // base .. base + ₹6,000
-        Object.assign(p, { status: "sold", soldToTeamId: teamId, soldPrice: price, acquiredBy: "auction", resolvedAt: (t += 60_000) });
-      });
-    }
-  }
-  for (const p of updatedPlayers) {
-    await d.collection<Doc>(COLLECTIONS.players).updateOne(
-      { _id: p.id },
-      { $set: { status: p.status, soldToTeamId: p.soldToTeamId ?? null, soldPrice: p.soldPrice ?? null, acquiredBy: p.acquiredBy ?? null, resolvedAt: p.resolvedAt ?? null } },
-    );
-  }
-  teams = recomputeTeams(teams, updatedPlayers);
-  for (const team of teams) {
-    await d.collection<Doc>(COLLECTIONS.teams).updateOne({ _id: team.id }, { $set: { spent: team.spent, playerIds: team.playerIds } });
-  }
-  await d.collection<Doc>(COLLECTIONS.bids).deleteMany({});
-  const base = initialAuctionState(state?.increment);
-  await d.collection<Doc>(COLLECTIONS.auction).replaceOne(
-    { _id: AUCTION_STATE_ID },
-    {
-      ...base,
-      timerEnabled: state?.timerEnabled ?? base.timerEnabled,
-      timerSeconds: state?.timerSeconds ?? base.timerSeconds,
-      onePerDraw: state?.onePerDraw ?? base.onePerDraw,
-      status: clear ? "not_started" : "completed",
-      updatedAt: now,
-    },
-    { upsert: true },
-  );
-  console.log(clear ? "Auction reset (captains kept)." : "Auction completed with sample prices.");
-
-  // ------------------------------------------------------------ matches
   const blank = (m: Match): Match => ({
     ...m,
     status: "upcoming",
@@ -99,12 +61,12 @@ async function main() {
 
   if (!clear) {
     const squadOf = (teamId: string) =>
-      updatedPlayers
+      players
         .filter((p) => p.soldToTeamId === teamId)
         .sort((a, b) => Number(b.isIcon) - Number(a.isIcon) || a.draw - b.draw)
         .map((p) => p.name);
 
-    const playMatch = (m: Match): Match => {
+    const playOnce = (m: Match): Match => {
       const tossWinner = rand() < 0.5 ? m.homeTeamId! : m.awayTeamId!;
       const other = tossWinner === m.homeTeamId ? m.awayTeamId! : m.homeTeamId!;
       const first = simulateInnings(m, tossWinner, other, squadOf(tossWinner), squadOf(other), null);
@@ -112,6 +74,15 @@ async function main() {
       const second = simulateInnings(m, other, tossWinner, squadOf(other), squadOf(tossWinner), target);
       const played: Match = { ...m, status: "completed", innings: [first, second] };
       return { ...played, result: decideResult(played, teams), updatedAt: Date.now() };
+    };
+
+    // Replay until every award has a winner (a match can end with no catches or run outs).
+    const playMatch = (m: Match): Match => {
+      for (let i = 0; i < 200; i++) {
+        const played = playOnce(m);
+        if (matchAwards(played).length === 4) return played;
+      }
+      throw new Error(`Could not play ${m.label} with all four awards.`);
     };
 
     // League first, then fill and play the playoffs in order.
@@ -134,9 +105,10 @@ async function main() {
       const s = summarizeInnings(i);
       return `${s.runs}/${s.wickets} (${s.overs})`;
     });
-    console.log(`${label}${score.length ? ` · ${score.join(" v ")} · ${m.result?.text}` : " · upcoming"}`);
+    const awards = matchAwards(m).map((a) => `${a.title}: ${a.name} ${a.detail}`).join(" | ");
+    console.log(`${label}${score.length ? ` · ${score.join(" v ")} · ${m.result?.text}` : " · upcoming"}${awards ? `\n    ${awards}` : ""}`);
   }
-  console.log(clear ? "Demo data cleared." : "Demo data loaded. Open /points-table, /stats and /fixtures to check it.");
+  console.log(clear ? "Demo matches cleared." : "Demo data loaded. Run `npm run demo:site` and open http://localhost:3001.");
 }
 
 /** Play one innings ball by ball. Stops at the overs, all out, or the target. */

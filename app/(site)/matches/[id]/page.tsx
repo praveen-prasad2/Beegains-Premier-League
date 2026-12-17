@@ -21,7 +21,7 @@ export default async function MatchPage({ params }: Props) {
 
   return (
     <div className="container-page py-10 sm:py-14">
-      <Link href="/fixtures" className="mb-4 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-accent hover:underline">
+      <Link href="/fixtures" className="mb-4 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-cream hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> All fixtures
       </Link>
       <h1 className="mb-6 font-heading text-5xl text-white sm:text-6xl">{match.label}</h1>

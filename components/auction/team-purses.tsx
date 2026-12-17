@@ -41,7 +41,7 @@ export function TeamPurses({
                 </span>
               </div>
               <div
-                className="mt-2 h-2 overflow-hidden rounded-full bg-white/10"
+                className="mt-2 h-2 overflow-hidden rounded-full bg-white/25"
                 role="meter"
                 aria-label={`${team.name} purse left`}
                 aria-valuemin={0}

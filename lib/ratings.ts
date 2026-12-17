@@ -296,6 +296,62 @@ export function matchRatings(match: Match): MatchRating[] {
   return players.sort((a, b) => b.total - a.total);
 }
 
+export interface MatchAward {
+  key: "mvp" | "batter" | "bowler" | "fielder";
+  title: string;
+  name: string;
+  teamId: string;
+  /** What they did, e.g. "31 (19)" or "2/13 (2.0 ov)". */
+  detail: string;
+}
+
+/**
+ * Awards for a finished match: the MVP is the player of the match (highest batting + bowling +
+ * fielding points); the others have the most points for that skill. Empty until the match has a
+ * result with both innings scored. An award nobody earned (e.g. no catches) is left out.
+ */
+export function matchAwards(match: Match): MatchAward[] {
+  if (match.status !== "completed" || match.result?.noResult || match.innings.length < 2) return [];
+  const ratings = matchRatings(match);
+  const sums = match.innings.map(summarizeInnings);
+  const bat = (name: string) => sums.flatMap((s) => s.batting).find((b) => b.name === name);
+  const bowl = (name: string) => sums.flatMap((s) => s.bowling).find((b) => b.name === name);
+
+  const batDetail = (name: string) => {
+    const b = bat(name);
+    return b && (b.balls > 0 || b.out) ? `${b.runs}${b.out ? "" : "*"} (${b.balls})` : "";
+  };
+  const bowlDetail = (name: string) => {
+    const b = bowl(name);
+    return b ? `${b.wickets}/${b.runs} (${Math.floor(b.balls / 6)}.${b.balls % 6} ov)` : "";
+  };
+  const fieldDetail = (name: string) => {
+    const count = { caught: 0, stumped: 0, "run out": 0 };
+    for (const { wicket: w, bowler } of match.innings.flatMap((i) => i.events)) {
+      if (!w || (w.kind !== "caught" && w.kind !== "stumped" && w.kind !== "run out")) continue;
+      // Caught & bowled: no fielder recorded, so the bowler took the catch.
+      if ((w.fielder || (w.kind === "caught" ? bowler : null)) === name) count[w.kind] += 1;
+    }
+    const say = (n: number, one: string, many: string) => (n ? `${n} ${n === 1 ? one : many}` : "");
+    return [say(count.caught, "catch", "catches"), say(count.stumped, "stumping", "stumpings"), say(count["run out"], "run out", "run outs")]
+      .filter(Boolean)
+      .join(", ");
+  };
+
+  const top = (points: (r: MatchRating) => number, eligible: (r: MatchRating) => boolean) =>
+    ratings.filter(eligible).sort((a, b) => points(b) - points(a))[0];
+
+  const awards: MatchAward[] = [];
+  const add = (key: MatchAward["key"], title: string, r: MatchRating | undefined, detail: (name: string) => string) => {
+    if (r) awards.push({ key, title, name: r.name, teamId: r.teamId, detail: detail(r.name) });
+  };
+  add("mvp", "MVP", ratings.find((r) => r.playerOfMatch), (n) => [batDetail(n), bowlDetail(n), fieldDetail(n)].filter(Boolean).join(" · "));
+  add("batter", "Best batter", top((r) => r.batting, (r) => (bat(r.name)?.runs ?? 0) > 0), batDetail);
+  add("bowler", "Best bowler", top((r) => r.bowling, (r) => (bowl(r.name)?.balls ?? 0) > 0), bowlDetail);
+  add("fielder", "Best fielder", top((r) => r.fielding, (r) => r.fielding > 0), fieldDetail);
+  return awards;
+}
+
 function blank(name: string): PlayerStats {
   return {
     name, matches: 0, innings: 0, runs: 0, balls: 0, fours: 0, sixes: 0, highScore: 0, notOuts: 0, outs: 0,
@@ -305,7 +361,10 @@ function blank(name: string): PlayerStats {
   };
 }
 
-/** Stats for every player who has appeared in a started match, best rating first. */
+/**
+ * Season stats for every player who has appeared in a started match, best rating first.
+ * League matches only: the semi-final and final would give some teams' players extra matches.
+ */
 export function computePlayerStats(matches: Match[]): PlayerStats[] {
   const stats = new Map<string, PlayerStats>();
   const get = (name: string) => {
@@ -315,7 +374,7 @@ export function computePlayerStats(matches: Match[]): PlayerStats[] {
   };
 
   for (const match of matches) {
-    if (match.innings.length === 0) continue;
+    if (match.stage !== "league" || match.innings.length === 0) continue;
     const played = new Set<string>();
 
     for (const inn of match.innings) {

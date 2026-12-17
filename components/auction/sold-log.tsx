@@ -22,13 +22,13 @@ export function SoldLog({ players, teamById }: { players: Player[]; teamById: Ma
               <li key={p.id} className="flex items-center gap-3 rounded-xl bg-ink/50 px-3 py-2.5">
                 <span
                   aria-hidden
-                  className="size-3 shrink-0 rounded-full"
-                  style={{ backgroundColor: team?.color ?? "#a9b6c9" }}
+                  className="size-3 shrink-0 rounded-full ring-1 ring-white/50"
+                  style={{ backgroundColor: team?.color ?? "#d0c5e6" }}
                 />
                 <span className="min-w-0 flex-1 truncate font-semibold text-white">{p.name}</span>
                 {p.status === "sold" ? (
                   <span className="text-right text-sm text-mist">
-                    {p.acquiredBy === "icon" ? <span className="mr-1 font-bold text-accent">CAPTAIN</span> : null}
+                    {p.acquiredBy === "icon" ? <span className="mr-1 font-bold text-cream">CAPTAIN</span> : null}
                     {team?.name ?? "Team"} · <span className="font-bold text-white">{formatMoney(p.soldPrice)}</span>
                   </span>
                 ) : (

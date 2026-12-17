@@ -56,7 +56,7 @@ export default async function StatsPage() {
                   <span className="block truncate font-semibold text-white">{s.name}</span>
                   {detail ? <span className="block truncate text-xs text-lilac">{detail(s)}</span> : null}
                 </span>
-                <span className="font-heading text-2xl text-accent">{value(s)}</span>
+                <span className="font-heading text-2xl text-cream">{value(s)}</span>
               </li>
             );
           })}
@@ -70,6 +70,7 @@ export default async function StatsPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <SectionHeading as="h1" eyebrow="Season 1" title="Player Stats & Ratings" />
+      <p className="-mt-2 mb-6 text-sm text-lilac">League matches only. The Semi-final and Final are not counted.</p>
       {stats.length === 0 ? (
         <EmptyState>Stats appear once the first match is played.</EmptyState>
       ) : (

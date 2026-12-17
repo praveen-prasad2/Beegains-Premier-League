@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Theme: slate-navy surfaces, neutral text, one cricket-green accent.
-     Kept apart from the team colours (yellow, purple, red) so teams stand out. */
-  --color-night: #020617;   /* deepest: header, live screen */
-  --color-ink: #0b1324;     /* page background; also dark text on light fills */
-  --color-royal: #162033;   /* cards and panels */
-  --color-violet: #24324a;  /* raised panels, secondary buttons */
-  --color-lilac: #a9b6c9;   /* secondary text (AA on every surface above) */
-  --color-mist: #e5eaf1;    /* body text, light cards */
-  --color-accent: #34d399;  /* primary actions, highlights (dark text on it) */
-  --color-accent-hover: #6ee7b7;
-  --color-violet-hover: #31425f;
-  --color-flame: #dc2626;   /* live, wickets, danger (white text on it) */
+  /* Theme: the BCL brand palette. Core colours: #340F78, #421D87, #FFFFFF, #FF7F27, #FFEC96.
+     The other purples are tints and shades of those. */
+  --color-night: #240a57;   /* deepest: footer, inputs, overlays */
+  --color-ink: #340f78;     /* page background; also dark text on light fills */
+  --color-royal: #421d87;   /* cards, panels, hero */
+  --color-violet: #573499;  /* hover and raised states, secondary buttons */
+  --color-violet-hover: #6845a8;
+  --color-lilac: #d0c5e6;   /* secondary text */
+  --color-mist: #f3effa;    /* body text, light table rows */
+  --color-accent: #ff7f27;  /* primary actions, solid highlights (dark text on it) */
+  --color-accent-hover: #ffec96;
+  --color-cream: #ffec96;   /* highlighted text and links on purple; boundaries */
+  --color-flame: #dc2626;   /* live, wickets, danger only (white text on it) */
 
   /* Teams (logo colours; text on them comes from textOn() in lib/utils) */
   --color-team-a: #fdb913;
@@ -28,7 +29,7 @@
   --animate-live-pulse: live-pulse 1.4s ease-in-out infinite;
 
   @keyframes bid-flash {
-    0% { transform: scale(1.08); background-color: rgb(52 211 153 / 0.35); }
+    0% { transform: scale(1.08); background-color: rgb(255 127 39 / 0.35); }
     100% { transform: scale(1); background-color: transparent; }
   }
   @keyframes live-pulse {
@@ -73,4 +74,51 @@
   padding-inline: 1rem;
   @media (width >= 40rem) { padding-inline: 1.5rem; }
   @media (width >= 64rem) { padding-inline: 2rem; }
+}
+
+/* Logo intro (components/layout/splash-screen.tsx). */
+@layer components {
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: #330e76; /* matches the video's background */
+    transition: opacity 400ms ease-out;
+    /* Failsafe: clears itself even if JavaScript never runs. */
+    animation: splash-failsafe 1ms 9s forwards;
+  }
+  .splash[data-leaving] {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .splash video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Portrait: cover would crop the logo, so size the clip to it and fade the edges. */
+  @media (max-aspect-ratio: 1/1) {
+    .splash video {
+      width: 170vw;
+      max-width: none;
+      height: auto;
+      mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+    }
+  }
+  html[data-splash="seen"] .splash {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .splash {
+      display: none;
+    }
+  }
+  @keyframes splash-failsafe {
+    to { visibility: hidden; }
+  }
 }

@@ -187,7 +187,7 @@ function PlayerForm({
           <FieldError id="player-draw-error" message={errors.draw?.message} />
         </div>
         <label className="flex min-h-11 items-center gap-3 self-end text-sm font-semibold text-white">
-          <input type="checkbox" className="size-5 accent-[#34d399]" {...register("isIcon")} />
+          <input type="checkbox" className="size-5 accent-[#ff7f27]" {...register("isIcon")} />
           Captain (given to a team, not auctioned)
         </label>
         <fieldset className="grid gap-4 rounded-2xl border border-lilac/30 p-4 sm:col-span-2 sm:grid-cols-2">
@@ -224,7 +224,7 @@ function PlayerForm({
       </div>
       {player?.photoUrl ? (
         <label className="flex min-h-11 items-center gap-3 text-sm text-mist">
-          <input type="checkbox" className="size-5 accent-[#34d399]" checked={removePhoto} onChange={(e) => setRemovePhoto(e.target.checked)} />
+          <input type="checkbox" className="size-5 accent-[#ff7f27]" checked={removePhoto} onChange={(e) => setRemovePhoto(e.target.checked)} />
           Remove current photo
         </label>
       ) : null}

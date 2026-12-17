@@ -1,6 +1,7 @@
 "use client";
 
 import { LiveBadge, Badge } from "@/components/ui/badge";
+import { MatchAwards } from "@/components/match/match-awards";
 import { TeamChip } from "@/components/match/team-chip";
 import { Scorecard } from "@/components/match/scorecard";
 import { usePoll } from "@/lib/hooks/use-poll";
@@ -40,7 +41,7 @@ export function LiveScorecard({ initial, teams }: { initial: Match; teams: Team[
 
   return (
     <div className="space-y-8">
-      <section aria-label="Match summary" className="rounded-[var(--radius-card)] bg-violet p-5 sm:p-7">
+      <section aria-label="Match summary" className="rounded-[var(--radius-card)] bg-royal p-5 sm:p-7">
         <div className="mb-5 flex flex-wrap items-center gap-3">
           {match.status === "live" ? <LiveBadge /> : <Badge variant="outline">{STATUS_LABEL[match.status]}</Badge>}
           <p className="text-sm text-mist">
@@ -55,6 +56,7 @@ export function LiveScorecard({ initial, teams }: { initial: Match; teams: Team[
           <p className="mt-5 rounded-xl bg-accent px-4 py-2 font-bold text-ink">{match.result.text}</p>
         ) : null}
       </section>
+      <MatchAwards match={match} teams={map} />
       <Scorecard match={match} teams={map} />
     </div>
   );

@@ -25,7 +25,7 @@ export function AuctionPreview({ initial }: { initial: AuctionSnapshot }) {
     <section aria-labelledby="auction-title" className="bg-royal">
       <div className="container-page grid items-center gap-8 py-14 sm:py-20 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-accent">Player Auction</p>
+          <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-cream">Player Auction</p>
           <h2 id="auction-title" className="font-heading text-5xl text-white sm:text-6xl">
             Live auction room
           </h2>
@@ -53,7 +53,7 @@ export function AuctionPreview({ initial }: { initial: AuctionSnapshot }) {
           </Button>
         </div>
 
-        <div className="rounded-[var(--radius-card)] bg-violet p-6">
+        <div className="rounded-[var(--radius-card)] bg-ink p-6">
           <div className="mb-5 flex items-center justify-between">
             <p className="font-display text-xl font-extrabold uppercase italic text-white">On the block</p>
             {state.status === "live" ? <LiveBadge /> : <Badge variant="outline">{state.status.replace("_", " ")}</Badge>}
@@ -66,7 +66,7 @@ export function AuctionPreview({ initial }: { initial: AuctionSnapshot }) {
                 <p className="truncate font-heading text-4xl text-white">{current.name}</p>
                 <p className="text-mist">{current.role} · Base {formatMoney(current.basePrice)}</p>
                 <p className="mt-3 flex flex-wrap items-center gap-2 text-lg">
-                  <span className="font-heading text-3xl text-accent">
+                  <span className="font-heading text-3xl text-cream">
                     {state.currentBid === null ? "No bids" : formatMoney(state.currentBid)}
                   </span>
                   {leading ? <TeamPill name={leading.name} color={leading.color} /> : null}

@@ -40,7 +40,7 @@ export function AdminControls({
 
   return (
     <div className="space-y-5">
-      <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Auctioneer controls</h3>
+      <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-cream">Auctioneer controls</h3>
 
       {canStart ? (
         <Button size="lg" className="w-full sm:w-auto" disabled={busy} onClick={() => run("start", startAuction)}>
@@ -76,7 +76,7 @@ export function AdminControls({
         <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold text-white">
           <input
             type="checkbox"
-            className="size-5 accent-[#34d399]"
+            className="size-5 accent-[#ff7f27]"
             checked={state.timerEnabled}
             disabled={busy}
             onChange={(e) => run("timer", () => setTimer(e.target.checked, Number(seconds)))}
@@ -127,7 +127,7 @@ export function AdminControls({
             }}
           >
             <label className="flex min-h-11 items-center gap-2 text-sm font-semibold text-white">
-              <input name="onePerDraw" type="checkbox" defaultChecked={state.onePerDraw} className="size-5 accent-[#34d399]" />
+              <input name="onePerDraw" type="checkbox" defaultChecked={state.onePerDraw} className="size-5 accent-[#ff7f27]" />
               One player per team per draw
             </label>
             <Button type="submit" variant="secondary" disabled={busy}>

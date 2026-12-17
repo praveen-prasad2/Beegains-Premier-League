@@ -19,11 +19,12 @@ export const metadata: Metadata = {
   description: `${SEASON.name} ${SEASON.season}: fixtures, points table, teams, live scores and the live player auction.`,
 };
 
-export const viewport: Viewport = { themeColor: "#0b1324" };
+export const viewport: Viewport = { themeColor: "#340f78" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${barlow.variable} ${inter.variable}`}>
+    // The splash script sets data-splash on <html> before hydration.
+    <html lang="en" className={`${barlow.variable} ${inter.variable}`} suppressHydrationWarning>
       <body className="flex min-h-dvh flex-col">
         {children}
         <Toaster position="top-center" richColors closeButton />

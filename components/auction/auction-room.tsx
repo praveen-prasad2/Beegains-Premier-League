@@ -101,7 +101,7 @@ export function AuctionRoom({
         </>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <section aria-labelledby="block-title" className="rounded-[var(--radius-card)] bg-violet p-5 sm:p-7">
+          <section aria-labelledby="block-title" className="rounded-[var(--radius-card)] bg-royal p-5 sm:p-7">
             <h2 id="block-title" className="font-display text-xl font-extrabold uppercase italic text-white">
               On the block
             </h2>
@@ -158,7 +158,7 @@ export function AuctionRoom({
                           onClick={() => bid(team)}
                           disabled={Boolean(reason) || pendingKey !== null}
                           aria-describedby={describedBy}
-                          className="flex min-h-16 w-full flex-col items-center justify-center rounded-2xl px-3 py-2 transition-transform enabled:hover:scale-[1.02] enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
+                          className="flex min-h-16 w-full flex-col items-center justify-center rounded-2xl px-3 py-2 ring-1 ring-white/30 transition-transform enabled:hover:scale-[1.02] enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-45"
                           style={{ backgroundColor: team.color, color: textOn(team.color) }}
                         >
                           <span className="text-xs font-bold uppercase tracking-wider">{team.name}</span>
@@ -207,7 +207,7 @@ function ViewerNote({ viewer }: { viewer: Viewer | null }) {
     return (
       <Link
         href="/login?next=/auction"
-        className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-accent hover:underline"
+        className="ml-auto inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-semibold text-cream hover:underline"
       >
         <LogIn className="size-4" aria-hidden /> Admin sign in
       </Link>

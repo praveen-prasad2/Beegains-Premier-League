@@ -7,6 +7,7 @@ import { TeamChip } from "@/components/match/team-chip";
 import { usePoll } from "@/lib/hooks/use-poll";
 import { sideName } from "@/lib/match-helpers";
 import { formatNrr } from "@/lib/points";
+import { matchAwards } from "@/lib/ratings";
 import { chaseInfo, isFreeHit, summarizeInnings, thisOver } from "@/lib/scoring";
 import { SEASON } from "@/lib/season";
 import type { ScreenData } from "@/lib/screen";
@@ -20,7 +21,7 @@ export function LiveScreen({ initial }: { initial: ScreenData }) {
   const match = data.live ?? data.recent;
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-violet text-white">
+    <div className="relative flex min-h-dvh flex-col overflow-hidden bg-royal text-white">
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -right-[12vw] -top-[18vw] size-[42vw] rounded-full border-[3.5vw] border-accent opacity-90" />
         <div className="absolute -bottom-[8vw] -left-[6vw] size-[22vw] rotate-[24deg] rounded-[3vw] bg-accent opacity-60" />
@@ -29,7 +30,7 @@ export function LiveScreen({ initial }: { initial: ScreenData }) {
       <header className="relative flex items-center gap-[2vw] px-[3vw] pt-[2vw]">
         <Logo width={160} height={68} priority className="w-[9vw] min-w-24" />
         <p className="font-heading text-[2.2vw] leading-none">
-          {SEASON.name} <span className="text-accent">· {SEASON.season}</span>
+          {SEASON.name} <span className="text-cream">· {SEASON.season}</span>
         </p>
         <div className="ml-auto flex items-center gap-[1.5vw]">
           {error ? <span className="rounded-full bg-[#7f1d1d] px-4 py-1 text-[1vw]">Reconnecting…</span> : null}
@@ -79,7 +80,7 @@ function LiveBoard({ match, teams }: { match: Match; teams: Map<string, Team> })
             <div className="flex items-center gap-[1.5vw]">
               <TeamChip initial={batting?.initial ?? "?"} color={batting?.color} logo={batting?.logo} className="size-[7vw] rounded-[1.4vw] text-[5vw]" />
               <div className="min-w-0">
-                <p className="text-[1.4vw] font-bold uppercase tracking-[0.2em] text-accent">Batting</p>
+                <p className="text-[1.4vw] font-bold uppercase tracking-[0.2em] text-cream">Batting</p>
                 <p className="truncate font-heading text-[4.4vw]">{batting?.name}</p>
               </div>
             </div>
@@ -122,7 +123,7 @@ function LiveBoard({ match, teams }: { match: Match; teams: Map<string, Team> })
                     key={i}
                     className={cn(
                       "inline-flex h-[3.4vw] min-w-[3.4vw] items-center justify-center rounded-full px-[0.6vw] text-[1.6vw] font-extrabold",
-                      code === "W" ? "bg-flame text-white" : code === "4" || code === "6" ? "bg-accent text-ink" : "bg-white/15",
+                      code === "W" ? "bg-flame text-white" : code === "4" || code === "6" ? "bg-cream text-ink" : "bg-white/15",
                     )}
                   >
                     {code}
@@ -157,7 +158,7 @@ function Batters({ inn }: { inn: Innings }) {
       <div className="flex items-baseline justify-between gap-[1vw]">
         <p className="truncate text-[2vw] font-bold">
           {name}
-          {onStrike ? <span className="text-accent"> *</span> : null}
+          {onStrike ? <span className="text-cream"> *</span> : null}
         </p>
         <p className="shrink-0 tabular-nums">
           <span className="font-heading text-[2.6vw]">{b?.runs ?? 0}</span>
@@ -200,13 +201,14 @@ function Bowler({ inn }: { inn: Innings }) {
 }
 
 function Between({ data, teams }: { data: ScreenData; teams: Map<string, Team> }) {
+  const awards = data.recent ? matchAwards(data.recent) : [];
   return (
     <div className="grid gap-[2vw] lg:grid-cols-[1.2fr_1fr]">
       <div className="space-y-[2vw]">
         {data.recent?.result ? (
           <div className="rounded-[2vw] bg-ink p-[2vw]">
-            <p className="text-[1.4vw] font-bold uppercase tracking-[0.2em] text-accent">Result · {data.recent.label}</p>
-            <p className="mt-[0.5vw] font-heading text-[4vw] leading-tight">{data.recent.result.text}</p>
+            <p className="text-[1.4vw] font-bold uppercase tracking-[0.2em] text-cream">Result · {data.recent.label}</p>
+            <p className={cn("mt-[0.5vw] font-heading leading-tight", awards.length ? "text-[3vw]" : "text-[4vw]")}>{data.recent.result.text}</p>
             <p className="mt-[0.5vw] text-[1.6vw] text-mist">
               {data.recent.innings
                 .map((i) => {
@@ -215,13 +217,30 @@ function Between({ data, teams }: { data: ScreenData; teams: Map<string, Team> }
                 })
                 .join("  ·  ")}
             </p>
+            {awards.length ? (
+              <ul className="mt-[1.2vw] grid grid-cols-2 gap-[0.8vw]">
+                {awards.map((a) => {
+                  const t = teams.get(a.teamId);
+                  return (
+                    <li key={a.key} className={cn("flex items-center gap-[0.9vw] rounded-[1vw] p-[0.9vw]", a.key === "mvp" ? "bg-accent text-ink" : "bg-royal")}>
+                      <TeamChip initial={t?.initial ?? "?"} color={t?.color} logo={t?.logo} className="size-[3.4vw] rounded-[0.8vw] text-[2vw]" />
+                      <div className="min-w-0">
+                        <p className={cn("text-[1vw] font-bold uppercase tracking-[0.15em]", a.key !== "mvp" && "text-cream")}>{a.title}</p>
+                        <p className="truncate font-heading text-[2vw] leading-tight">{a.name}</p>
+                        <p className="truncate text-[1.1vw] font-semibold">{a.detail}</p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
           </div>
         ) : null}
         {data.next ? (
-          <div className="rounded-[2vw] bg-accent p-[2vw] text-ink">
+          <div className={cn("rounded-[2vw] bg-accent text-ink", awards.length ? "p-[1.4vw]" : "p-[2vw]")}>
             <p className="text-[1.4vw] font-bold uppercase tracking-[0.2em]">Up next · {data.next.label}</p>
-            <p className="mt-[0.5vw] font-heading text-[5vw] leading-none">
-              {sideName(data.next, "home", teams)} <span className="text-[3vw]">vs</span> {sideName(data.next, "away", teams)}
+            <p className={cn("mt-[0.5vw] font-heading leading-none", awards.length ? "text-[3vw]" : "text-[5vw]")}>
+              {sideName(data.next, "home", teams)} <span className="text-[0.6em]">vs</span> {sideName(data.next, "away", teams)}
             </p>
             <p className="mt-[0.8vw] text-[1.8vw] font-semibold">
               {data.next.date} · {data.next.venue}

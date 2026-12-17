@@ -36,7 +36,7 @@ export function MatchRow({ match, teams, className }: { match: Match; teams: Map
         )}
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-display text-lg font-extrabold uppercase italic text-accent">{match.label}</span>
+          <span className="font-display text-lg font-extrabold uppercase italic text-cream">{match.label}</span>
           {match.status === "live" ? (
             <LiveBadge />
           ) : (

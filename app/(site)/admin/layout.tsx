@@ -15,9 +15,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <div className="rounded-[var(--radius-card)] bg-royal p-3 lg:p-4">
             <div className="mb-3 hidden items-center gap-2 px-2 lg:flex">
-              <ShieldCheck className="size-5 text-accent" aria-hidden />
+              <ShieldCheck className="size-5 text-cream" aria-hidden />
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Control room</p>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-cream">Control room</p>
                 <p className="truncate text-xs text-lilac">{user.email ?? "Admin"}</p>
               </div>
             </div>

@@ -112,9 +112,9 @@ export function StatsTable({ rows }: { rows: StatsRow[] }) {
           <caption className="sr-only">
             All player stats and ratings, sorted by {column.title} ({sort.dir === "desc" ? "highest" : "lowest"} first)
           </caption>
-          <thead className="bg-violet text-white">
+          <thead className="bg-royal text-white">
             <tr>
-              <Th className="sticky left-0 z-10 bg-violet">Player</Th>
+              <Th className="sticky left-0 z-10 bg-royal">Player</Th>
               {COLUMNS.map((c) => {
                 const active = c.key === sort.key;
                 return (

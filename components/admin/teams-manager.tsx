@@ -15,7 +15,7 @@ import { teamSchema, type TeamInput } from "@/lib/schemas";
 import { formatMoney, slugify } from "@/lib/utils";
 import type { Team } from "@/types";
 
-const EMPTY: TeamInput = { name: "", slug: "", initial: "", color: "#24324a", captain: "", purse: 1000 };
+const EMPTY: TeamInput = { name: "", slug: "", initial: "", color: "#573499", captain: "", purse: 1000 };
 
 export function TeamsManager({ teams }: { teams: Team[] }) {
   const [editing, setEditing] = useState<Team | "new" | null>(null);

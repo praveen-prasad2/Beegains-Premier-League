@@ -23,13 +23,14 @@ const ROW_H = 84;
 const FOOTER_H = 150;
 
 const C = {
-  ink: "#0b1324",
-  night: "#020617",
-  royal: "#162033",
-  violet: "#24324a",
-  lilac: "#a9b6c9",
-  mist: "#e5eaf1",
-  accent: "#34d399",
+  ink: "#340f78",
+  night: "#240a57",
+  royal: "#421d87",
+  violet: "#573499",
+  lilac: "#d0c5e6",
+  mist: "#f3effa",
+  accent: "#ff7f27",
+  cream: "#ffec96",
 };
 
 /**
@@ -255,7 +256,7 @@ async function drawTeamList(teams: Team[], players: Player[]): Promise<Blob> {
     textX = PAD + 180;
   }
   const single = teams.length === 1;
-  ctx.fillStyle = C.accent;
+  ctx.fillStyle = C.cream;
   ctx.font = `700 24px ${sans}`;
   ctx.letterSpacing = "6px";
   ctx.fillText(fit(ctx, `${SEASON.season} · ${single ? "Squad" : SEASON.edition}`.toUpperCase(), W - textX - PAD), textX, 88);

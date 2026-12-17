@@ -49,11 +49,11 @@ export function MatchAdminList({ matches, teams }: { matches: Match[]; teams: Te
                     </p>
                   );
                 })}
-                {m.result ? <p className="text-xs font-semibold text-accent">{m.result.text}</p> : null}
+                {m.result ? <p className="text-xs font-semibold text-cream">{m.result.text}</p> : null}
               </div>
               <div className="hidden shrink-0 flex-col items-end gap-2 sm:flex">
                 {m.status === "live" ? <LiveBadge /> : <Badge variant="muted">{STATUS_LABEL[m.status]}</Badge>}
-                <span className="text-xs font-semibold text-accent">{action}</span>
+                <span className="text-xs font-semibold text-cream">{action}</span>
               </div>
               <ChevronRight className="size-5 shrink-0 text-lilac" aria-hidden />
             </Link>

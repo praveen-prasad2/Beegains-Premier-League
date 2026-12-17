@@ -8,11 +8,11 @@ import type { Match, Team } from "@/types";
 
 export function Hero({ live, next, teams }: { live: Match | null; next: Match | null; teams: Team[] }) {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-violet">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden bg-royal">
       {/* Decorative blocks; they never sit behind text (contrast). */}
       <div aria-hidden className="pointer-events-none absolute inset-0">
         <div className="absolute -bottom-24 right-[30%] hidden size-56 rotate-[24deg] rounded-[2.5rem] bg-accent lg:block" />
-        <div className="absolute bottom-16 right-6 size-24 -rotate-12 rounded-3xl bg-flame lg:right-10" />
+        <div className="absolute bottom-16 right-6 size-24 -rotate-12 rounded-3xl bg-cream lg:right-10" />
       </div>
 
       <div className="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-24">

@@ -29,8 +29,8 @@ export function TeamChip({
   return (
     <span
       aria-hidden
-      className={cn("inline-flex shrink-0 items-center justify-center font-heading", sizes[size], className)}
-      style={{ backgroundColor: color ?? "#24324a", color: textOn(color) }}
+      className={cn("inline-flex shrink-0 items-center justify-center font-heading ring-1 ring-inset ring-white/30", sizes[size], className)}
+      style={{ backgroundColor: color ?? "#573499", color: textOn(color) }}
     >
       {initial}
     </span>
@@ -41,7 +41,7 @@ export function TeamChip({
 export function TeamPill({ name, color, className }: { name: string; color: string; className?: string }) {
   return (
     <span
-      className={cn("inline-flex items-center rounded-full px-3 py-1 text-sm font-bold", className)}
+      className={cn("inline-flex items-center rounded-full px-3 py-1 text-sm font-bold ring-1 ring-white/40", className)}
       style={{ backgroundColor: color, color: textOn(color) }}
     >
       {name}

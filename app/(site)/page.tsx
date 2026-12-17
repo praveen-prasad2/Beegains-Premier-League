@@ -35,7 +35,7 @@ export default async function HomePage() {
         <div className="container-page grid gap-12 py-16 sm:py-20 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Season 1" title="Fixtures" id="fixtures-title">
-              <Link href="/fixtures" className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-accent hover:underline">
+              <Link href="/fixtures" className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-cream hover:underline">
                 All fixtures <ArrowRight className="size-4" aria-hidden />
               </Link>
             </SectionHeading>
@@ -51,7 +51,7 @@ export default async function HomePage() {
           </div>
           <div>
             <SectionHeading eyebrow="Standings" title="Points Table">
-              <Link href="/points-table" className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-accent hover:underline">
+              <Link href="/points-table" className="inline-flex min-h-11 items-center gap-1.5 rounded font-semibold text-cream hover:underline">
                 Full table <ArrowRight className="size-4" aria-hidden />
               </Link>
             </SectionHeading>
@@ -61,7 +61,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="teams-title" className="bg-royal">
+      <section aria-labelledby="teams-title" className="bg-ink">
         <div className="container-page py-16 sm:py-20">
           <SectionHeading eyebrow="Three franchises" title="Teams" id="teams-title" />
           <TeamsGrid teams={teams} />

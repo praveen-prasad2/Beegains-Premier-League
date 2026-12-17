@@ -48,7 +48,7 @@ function luminance(hex: string): number {
 /** Readable text colour on a team colour: white, or dark ink on light colours such as yellow. */
 export function textOn(hex: string | null | undefined): string {
   if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return "#ffffff";
-  return 1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#ffffff" : "#0b1324";
+  return 1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#ffffff" : "#16063a";
 }
 
 /** The team's captain is whoever its Captain field names (Admin -> Teams); with none set, its icon player. */

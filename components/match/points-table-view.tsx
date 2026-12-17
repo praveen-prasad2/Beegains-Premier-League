@@ -13,7 +13,7 @@ export function PointsTableView({ rows, caption }: { rows: PointsRow[]; caption?
     <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
       <Table>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
-        <thead className="bg-violet text-white">
+        <thead className="bg-royal text-white">
           <tr>
             <Th className="w-10">#</Th>
             <Th>Team</Th>

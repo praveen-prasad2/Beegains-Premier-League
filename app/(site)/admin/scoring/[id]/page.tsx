@@ -13,7 +13,7 @@ export default async function ScoreMatchPage({ params }: { params: Promise<{ id:
   const map = teamMap(teams);
   return (
     <div>
-      <Link href="/admin/scoring" className="mb-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-accent hover:underline">
+      <Link href="/admin/scoring" className="mb-2 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-cream hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> All matches
       </Link>
       <PageHeader

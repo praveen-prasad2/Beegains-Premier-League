@@ -65,7 +65,7 @@ export function Scorecard({
         <div className="space-y-6">
           <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
             <Table>
-              <caption className="bg-violet px-4 py-3 text-left font-display text-lg font-extrabold uppercase italic text-white">
+              <caption className="bg-royal px-4 py-3 text-left font-display text-lg font-extrabold uppercase italic text-white">
                 {teamName(innings.battingTeamId)} batting
               </caption>
               <thead className="bg-mist">
@@ -124,7 +124,7 @@ export function Scorecard({
 
           <div className="overflow-hidden rounded-[var(--radius-card)] bg-white text-ink">
             <Table>
-              <caption className="bg-violet px-4 py-3 text-left font-display text-lg font-extrabold uppercase italic text-white">
+              <caption className="bg-royal px-4 py-3 text-left font-display text-lg font-extrabold uppercase italic text-white">
                 {teamName(innings.bowlingTeamId)} bowling
               </caption>
               <thead className="bg-mist">
@@ -167,7 +167,7 @@ export function Scorecard({
                   <span
                     className={cn(
                       "inline-flex h-8 min-w-8 shrink-0 items-center justify-center rounded-full px-2 text-sm font-extrabold",
-                      code === "W" ? "bg-flame text-white" : event.runs >= 4 ? "bg-accent text-ink" : "bg-white/15 text-white",
+                      code === "W" ? "bg-flame text-white" : event.runs >= 4 ? "bg-cream text-ink" : "bg-white/15 text-white",
                     )}
                   >
                     {code}

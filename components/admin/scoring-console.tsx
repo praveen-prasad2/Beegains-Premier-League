@@ -247,7 +247,7 @@ export function ScoringConsole({ initial, teams, players }: { initial: Match; te
                 <div className="min-w-0 flex-1">
                   <p className="truncate font-semibold text-white">
                     {team?.name ?? (i === 0 ? match.homePlaceholder : match.awayPlaceholder) ?? "TBC"}
-                    {batting ? <span className="ml-2 text-xs font-bold uppercase tracking-wider text-accent">batting</span> : null}
+                    {batting ? <span className="ml-2 text-xs font-bold uppercase tracking-wider text-cream">batting</span> : null}
                   </p>
                   <p className="font-heading text-4xl text-white">
                     {s ? `${s.runs}/${s.wickets}` : "—"}
@@ -343,7 +343,7 @@ export function ScoringConsole({ initial, teams, players }: { initial: Match; te
             </Step>
           ) : preview ? (
             <Step title="Confirm the result" description="Both innings are done. Check the result and post it.">
-              <p className="rounded-2xl bg-ink/50 px-4 py-3 font-heading text-3xl text-accent">{preview.text}</p>
+              <p className="rounded-2xl bg-ink/50 px-4 py-3 font-heading text-3xl text-cream">{preview.text}</p>
               <div className="flex flex-wrap gap-3">
                 <Button size="lg" disabled={busy} onClick={() => run("complete", () => completeMatch(match.id), { onSuccess: (r) => apply(r) })}>
                   <CheckCircle2 aria-hidden /> Post result
@@ -464,7 +464,7 @@ export function ScoringConsole({ initial, teams, players }: { initial: Match; te
                         onClick={() => recordRuns(r)}
                         className={cn(
                           "flex h-16 flex-col items-center justify-center rounded-2xl font-heading text-3xl transition-transform enabled:active:scale-95 disabled:opacity-40",
-                          r === 4 || r === 6 ? "bg-accent text-ink" : "bg-ink/60 text-white enabled:hover:bg-ink",
+                          r === 4 || r === 6 ? "bg-cream text-ink" : "bg-ink/60 text-white enabled:hover:bg-ink",
                         )}
                       >
                         {r}
@@ -699,7 +699,7 @@ function Step({ title, description, children }: { title: string; description?: s
   return (
     <section className="space-y-4 rounded-[var(--radius-card)] border-2 border-accent/60 bg-royal p-5 sm:p-6">
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent">Next step</p>
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cream">Next step</p>
         <h2 className="font-heading text-3xl text-white">{title}</h2>
         {description ? <p className="mt-1 text-mist">{description}</p> : null}
       </div>
@@ -713,7 +713,7 @@ function BallChip({ code }: { code: string }) {
     <span
       className={cn(
         "inline-flex h-7 min-w-7 items-center justify-center rounded-full px-1.5 text-xs font-extrabold",
-        code === "W" ? "bg-flame text-white" : code === "4" || code === "6" ? "bg-accent text-ink" : "bg-white/15 text-white",
+        code === "W" ? "bg-flame text-white" : code === "4" || code === "6" ? "bg-cream text-ink" : "bg-white/15 text-white",
       )}
     >
       {code}
@@ -749,11 +749,11 @@ function CreaseSlot({
       <div className="mb-2 flex items-center justify-between gap-2">
         <Label htmlFor={id} className="mb-0 flex items-center gap-1.5">
           <UserRound className="size-4 text-lilac" aria-hidden />
-          {label} {star ? <span className="text-accent">★</span> : null}
+          {label} {star ? <span className="text-cream">★</span> : null}
         </Label>
         {stat ? <span className="text-xs font-bold tabular-nums text-mist">{stat}</span> : null}
       </div>
-      {prompt ? <p className="mb-2 text-xs font-bold text-accent">{prompt}</p> : null}
+      {prompt ? <p className="mb-2 text-xs font-bold text-cream">{prompt}</p> : null}
       <PlayerPicker id={id} value={value} options={options} onChange={onChange} disabledReason={disabledReason} describe={describe} />
     </div>
   );
@@ -878,7 +878,7 @@ function QuickResult({
                 value={o.value}
                 checked={outcome === o.value}
                 onChange={() => setOutcome(o.value)}
-                className="size-4 accent-[#0b1324]"
+                className="size-4 accent-[#340f78]"
                 disabled={!ready}
               />
               {o.label}

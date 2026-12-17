@@ -50,7 +50,7 @@ export function PlayersGallery({ players, teams }: { players: Player[]; teams: T
                 filter === c.key ? "bg-accent text-ink" : "bg-royal text-mist hover:bg-violet",
               )}
             >
-              {c.color ? <span aria-hidden className="size-2.5 rounded-full" style={{ backgroundColor: c.color }} /> : null}
+              {c.color ? <span aria-hidden className="size-2.5 rounded-full ring-1 ring-white/50" style={{ backgroundColor: c.color }} /> : null}
               {c.label}
               <span className={cn("text-xs", filter === c.key ? "text-ink/70" : "text-lilac")}>{c.count}</span>
             </button>
@@ -89,7 +89,7 @@ export function PlayersGallery({ players, teams }: { players: Player[]; teams: T
 }
 
 function PlayerCard({ player, team }: { player: Player; team: Team | null }) {
-  const color = team?.color ?? "#24324a";
+  const color = team?.color ?? "#573499";
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-royal ring-1 ring-white/5 transition-transform hover:-translate-y-1">
       <div className="relative aspect-[4/5] overflow-hidden" style={{ backgroundColor: color }}>
