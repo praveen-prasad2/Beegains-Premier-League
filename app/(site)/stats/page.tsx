@@ -119,7 +119,8 @@ export default async function StatsPage() {
           <li>
             <strong className="text-white">Match impact:</strong> the winning side gets +25% of their batting, bowling and
             fielding points (+50% in a close finish: 10 runs or fewer, or won in the last over). +1 for the winning runs, +1
-            for the last wicket that wins the match, +1 for the player of the match.
+            for the last wicket that wins the match, +1 for the player of the match (MVP),
+            who is always picked from the winning side.
           </li>
           <li>
             <strong className="text-white">Pressure:</strong> rises by 0.1 for each wicket down (up to 0.5) and, in a chase,

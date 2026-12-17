@@ -38,7 +38,8 @@
  *     winning runs in the last over).
  *   - Crucial moments: +1 for hitting the winning runs, +1 for the bowler (or the
  *     run-out fielder) who takes the last wicket to win the match.
- *   - Player of the match (highest batting + bowling + fielding): +1.
+ *   - Player of the match (highest batting + bowling + fielding on the winning
+ *     side; either side if there is no winner, e.g. a tie): +1.
  *
  * Pressure index (0 to 1, for every ball)
  *   - +0.1 per wicket already down (up to 0.5).
@@ -285,7 +286,8 @@ export function matchRatings(match: Match): MatchRating[] {
   }
 
   if (match.status === "completed" && players.length) {
-    const best = players.reduce((a, b) =>
+    const winners = players.filter((r) => r.teamId === winner);
+    const best = (winners.length ? winners : players).reduce((a, b) =>
       b.batting + b.bowling + b.fielding > a.batting + a.bowling + a.fielding ? b : a,
     );
     best.playerOfMatch = true;
@@ -307,7 +309,8 @@ export interface MatchAward {
 
 /**
  * Awards for a finished match: the MVP is the player of the match (highest batting + bowling +
- * fielding points); the others have the most points for that skill. Empty until the match has a
+ * fielding points on the winning side); the others have the most points for that skill, from
+ * either side. Empty until the match has a
  * result with both innings scored. An award nobody earned (e.g. no catches) is left out.
  */
 export function matchAwards(match: Match): MatchAward[] {

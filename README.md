@@ -141,7 +141,7 @@ The match stores only the raw ball events. Scorecards, the ball-by-ball feed, th
 - Batting: 1 per 10 runs, plus strike rate against the team's rate, share of the team total, and runs made under pressure.
 - Bowling: each wicket is worth a value based on the batter's position and runs made, plus multiple wickets, maidens, partnerships broken, and economy against the match's run rate.
 - Fielding: 20% of the wicket value for a catch or stumping; the full value for a run out.
-- Match impact: a share of the points for the winning side (more in a close finish), the winning runs, the last wicket, and player of the match.
+- Match impact: a share of the points for the winning side (more in a close finish), the winning runs, the last wicket, and player of the match (MVP, picked from the winning side).
 
 The `/stats` page explains the rules and can sort the table by any column.
 

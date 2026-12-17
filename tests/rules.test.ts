@@ -141,6 +141,16 @@ describe("MVP ratings", () => {
     expect(matchAwards({ ...m, result: { winnerTeamId: null, text: "", noResult: true } })).toEqual([]);
   });
 
+  it("the MVP comes from the winning side, or either side in a tie", () => {
+    // A (t1) scores 10 of 10 and has more points than anyone on t2.
+    const first = { ...inn([ball({ runs: 6 }), ball({ runs: 4 })]), closed: true };
+    const reply = { ...inn([1, 2, 3].map((runs) => ball({ batter: "P", nonStriker: "Q", bowler: "B", runs }))), battingTeamId: "t2", bowlingTeamId: "t1", closed: true };
+    const m = (winnerTeamId: string | null) =>
+      ({ stage: "league", status: "completed", oversPerInnings: 6, result: { winnerTeamId, text: "", noResult: false }, innings: [first, reply] }) as unknown as Match;
+    expect(matchAwards(m(null))[0]).toMatchObject({ key: "mvp", name: "A" });
+    expect(matchAwards(m("t2"))[0]).toMatchObject({ key: "mvp", teamId: "t2" });
+  });
+
   it("season stats count league matches only, not the semi-final or final", () => {
     const m = (stage: Match["stage"]) =>
       ({ stage, status: "live", oversPerInnings: 6, result: null, innings: [inn([ball({ runs: 4 })])] }) as unknown as Match;
