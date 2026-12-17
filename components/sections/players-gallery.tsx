@@ -121,7 +121,7 @@ function PlayerCard({ player, team }: { player: Player; team: Team | null }) {
         <div className="mt-3 flex items-end justify-between gap-2 text-sm">
           <span className="truncate font-semibold text-mist">{team ? team.name : "Not in a team yet"}</span>
           <span className="shrink-0 text-xs text-lilac">
-            {team && player.soldPrice ? formatMoney(player.soldPrice) : player.isIcon ? "" : `Draw ${player.draw}`}
+            {team ? (player.soldPrice ? formatMoney(player.soldPrice) : "") : player.isIcon ? "" : `Draw ${player.draw}`}
           </span>
         </div>
       </div>

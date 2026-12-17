@@ -1,8 +1,8 @@
 // Document shapes (MongoDB). Times are stored as epoch milliseconds (numbers)
 // so they serialise cleanly between server and client components.
 
-export type PlayerRole = "Batter" | "Bowler" | "All-rounder" | "Wicket-keeper";
-export const PLAYER_ROLES: PlayerRole[] = ["Batter", "Bowler", "All-rounder", "Wicket-keeper"];
+export type PlayerRole = "Batter" | "Bowler" | "All-rounder" | "Wicket-keeper" | "Fielder";
+export const PLAYER_ROLES: PlayerRole[] = ["Batter", "Bowler", "All-rounder", "Wicket-keeper", "Fielder"];
 
 export type PlayerStatus = "pending" | "on_block" | "sold" | "unsold";
 

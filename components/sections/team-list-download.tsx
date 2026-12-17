@@ -13,6 +13,7 @@ const ROLE_LABEL: Record<PlayerRole, string> = {
   Bowler: "Bowler",
   "All-rounder": "All-rounder",
   "Wicket-keeper": "Wicket-keeper",
+  Fielder: "Fielder",
 };
 
 const PAD = 60;
@@ -196,6 +197,16 @@ function drawStumps(ctx: CanvasRenderingContext2D) {
   ctx.stroke();
 }
 
+/** A ball dropping into cupped hands. */
+function drawCatch(ctx: CanvasRenderingContext2D, seam: string) {
+  drawBall(ctx, 0, -4, 5, seam);
+  ctx.lineCap = "round";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(0, -1, 10, Math.PI * 0.08, Math.PI * 0.92);
+  ctx.stroke();
+}
+
 function drawRoleIcon(ctx: CanvasRenderingContext2D, role: PlayerRole, cx: number, cy: number, size: number, color: string, bg: string) {
   ctx.save();
   ctx.translate(cx, cy);
@@ -207,6 +218,7 @@ function drawRoleIcon(ctx: CanvasRenderingContext2D, role: PlayerRole, cx: numbe
     drawBat(ctx);
     drawBall(ctx, -7, -7, 4.4, bg);
   } else if (role === "Wicket-keeper") drawStumps(ctx);
+  else if (role === "Fielder") drawCatch(ctx, bg);
   else drawBat(ctx);
   ctx.restore();
 }
