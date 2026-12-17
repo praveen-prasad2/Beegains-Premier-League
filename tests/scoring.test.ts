@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decideResult, summarizeInnings } from "@/lib/scoring";
+import { decideResult, summarizeInnings, runProgress } from "@/lib/scoring";
 import { computePointsTable } from "@/lib/points";
 import { resolveKnockouts } from "@/lib/knockouts";
 import type { BallEvent, Innings, Match, Team } from "@/types";
@@ -136,6 +136,20 @@ describe("decideResult and points table", () => {
   it("ignores the final and upcoming matches", () => {
     const table = computePointsTable(teams, [match({ stage: "final" }), match({ status: "upcoming" })]);
     expect(table.every((r) => r.played === 0)).toBe(true);
+  });
+});
+
+describe("runProgress", () => {
+  it("gives the score after each legal ball, with wides and no-balls at the ball they follow", () => {
+    const e = (over: object) => ({ id: "x", batter: "A", bowler: "X", runs: 0, extra: null, extraRuns: 0, wicket: null, at: 0, ...over });
+    const innings = {
+      battingTeamId: "a", bowlingTeamId: "b", closed: false,
+      events: [e({ runs: 4 }), e({ extra: "wd", extraRuns: 1 }), e({ wicket: { kind: "bowled", playerOut: "A" } }), e({ runs: 2 })],
+    } as unknown as Match["innings"][number];
+    expect(runProgress(innings)).toEqual([
+      { runs: 0, wickets: 0 }, { runs: 5, wickets: 0 }, { runs: 5, wickets: 1 }, { runs: 7, wickets: 1 },
+    ]);
+    expect(runProgress({ ...innings, events: [] })).toEqual([{ runs: 0, wickets: 0 }]);
   });
 });
 

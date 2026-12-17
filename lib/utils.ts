@@ -51,6 +51,32 @@ export function textOn(hex: string | null | undefined): string {
   return 1.05 / (luminance(hex) + 0.05) >= 4.5 ? "#ffffff" : "#16063a";
 }
 
+/** A team colour as a chart line on the royal card: same hue, lightened until it stands out (3.5:1). */
+export function chartColor(hex: string | null | undefined): string {
+  if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return "#ffffff";
+  const card = luminance("#421d87") + 0.05;
+  const readable = (c: string) => (luminance(c) + 0.05) / card >= 3.5;
+  if (readable(hex)) return hex;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as [number, number, number];
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const d = max - min;
+  const light = (max + min) / 2;
+  const hue = d === 0 ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  // Keep dull colours from washing out to grey as they get lighter.
+  const sat = d === 0 ? 0 : Math.max(0.75, d / (1 - Math.abs(2 * light - 1)));
+  for (let l = light; l < 1; l += 0.01) {
+    const a = sat * Math.min(l, 1 - l);
+    const channel = (n: number) => {
+      const k = (n + hue * 2) % 12;
+      return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 255).toString(16).padStart(2, "0");
+    };
+    const c = `#${channel(0)}${channel(8)}${channel(4)}`;
+    if (readable(c)) return c;
+  }
+  return "#ffffff";
+}
+
 /** The team's captain is whoever its Captain field names (Admin -> Teams); with none set, its icon player. */
 export function isTeamCaptain(player: Player, team: Team | null | undefined): boolean {
   if (!team) return false;

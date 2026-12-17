@@ -353,3 +353,18 @@ export function thisOver(innings: Innings): string[] {
   if (legal > 0 && legal % 6 === 0 && overs[overs.length - 1] === current - 1) current -= 1;
   return feed.filter((_, i) => overs[i] === current).map((f) => f.code);
 }
+
+/** Team score after each legal ball (index 0 = before the first). Wides and no-balls count at the ball they follow. */
+export function runProgress(innings: Innings): { runs: number; wickets: number }[] {
+  const out = [{ runs: 0, wickets: 0 }];
+  let runs = 0;
+  let wickets = 0;
+  let legal = 0;
+  for (const e of innings.events) {
+    runs += ballRuns(e);
+    if (e.wicket) wickets += 1;
+    if (isLegal(e)) legal += 1;
+    out[legal] = { runs, wickets };
+  }
+  return out;
+}

@@ -3,6 +3,7 @@
 import { LiveBadge, Badge } from "@/components/ui/badge";
 import { MatchAwards } from "@/components/match/match-awards";
 import { TeamChip } from "@/components/match/team-chip";
+import { RunComparison } from "@/components/match/run-comparison";
 import { Scorecard } from "@/components/match/scorecard";
 import { usePoll } from "@/lib/hooks/use-poll";
 import { sideName, sideScore, sideTeam, STATUS_LABEL, type Side } from "@/lib/match-helpers";
@@ -57,6 +58,7 @@ export function LiveScorecard({ initial, teams }: { initial: Match; teams: Team[
         ) : null}
       </section>
       <MatchAwards match={match} teams={map} />
+      <RunComparison match={match} teams={map} />
       <Scorecard match={match} teams={map} />
     </div>
   );
