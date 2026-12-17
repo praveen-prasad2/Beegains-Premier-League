@@ -70,7 +70,7 @@ export default async function StatsPage() {
   return (
     <div className="container-page py-10 sm:py-14">
       <SectionHeading as="h1" eyebrow="Season 1" title="Player Stats & Ratings" />
-      <p className="-mt-2 mb-6 text-sm text-lilac">League matches only. The Semi-final and Final are not counted.</p>
+      <p className="-mt-2 mb-6 text-sm text-lilac">League matches only. The Final is not counted.</p>
       {stats.length === 0 ? (
         <EmptyState>Stats appear once the first match is played.</EmptyState>
       ) : (

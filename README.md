@@ -36,7 +36,7 @@ This loads:
 - **Teams:** Super Kings, Knight Riders and Royal Challengers (logos in `public/teams/`), each with a purse of ₹1,00,000.
 - **Captains:** Ansar, Ajmal and Safvan. `npm run seed` makes one of them captain of each team at random (`crypto.randomInt`) and prints who went where. They are not auctioned.
 - **Auction players:** the 24 other players in 8 draws of 3, in the order of the player list. Base price is ₹5,000 and the increment is ₹500.
-- **Fixtures:** Match 1–3, the Semi-final (2nd v 3rd) and the Final (1st v Semi-final winner), 6 overs each, with a maximum of 2 overs per bowler. All on Thursday, 17 December at Strikers Mud Court (no times shown).
+- **Fixtures:** Match 1–3 and the Final (1st v 2nd), 6 overs each, with a maximum of 2 overs per bowler. All on Thursday, 17 December at Strikers Mud Court (no times shown).
 
 Re-running the seed resets auction results and draws the captains again.
 
@@ -132,9 +132,9 @@ An innings closes on its own after 6 overs, at 8 wickets (all out with 9 a side)
 
 The match stores only the raw ball events. Scorecards, the ball-by-ball feed, the points table and the player ratings are calculated from them, so they never go out of sync.
 
-**Points table:** win 2, tie or no result 1, loss 0. The table is sorted by points, then net run rate. A side that is bowled out counts its full 6 overs for NRR, and the Semi-final and Final are not counted.
+**Points table:** win 2, tie or no result 1, loss 0. The table is sorted by points, then net run rate. A side that is bowled out counts its full 6 overs for NRR, and the Final is not counted.
 
-**Playoffs:** 1st in the table goes straight to the Final. 2nd and 3rd play the Semi-final, and its winner meets 1st in the Final. The teams fill in automatically: when the last league match is completed (or marked no result), and again when the Semi-final finishes. If the Semi-final is tied or has no result, 2nd goes through. A playoff that has already started is never changed, and the admin can still set teams by hand in **Admin → Fixtures**.
+**Playoffs:** there is no semi-final. The top two teams in the points table play the Final. The teams fill in automatically when the last league match is completed (or marked no result). A Final that has already started is never changed, and the admin can still set teams by hand in **Admin → Fixtures**.
 
 **Player ratings (`/stats`):** MVP rating = Batting + Bowling + Fielding + Match impact, worked out from every completed and live match (`lib/ratings.ts`, which documents every value). One point is worth about 10 runs.
 

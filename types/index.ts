@@ -79,7 +79,7 @@ export interface Bid {
 }
 
 export type MatchStatus = "upcoming" | "live" | "completed" | "abandoned";
-export type MatchStage = "league" | "semi" | "final";
+export type MatchStage = "league" | "final";
 
 export type ExtraType = "wd" | "nb" | "b" | "lb";
 export type WicketKind =

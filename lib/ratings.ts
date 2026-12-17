@@ -366,7 +366,7 @@ function blank(name: string): PlayerStats {
 
 /**
  * Season stats for every player who has appeared in a started match, best rating first.
- * League matches only: the semi-final and final would give some teams' players extra matches.
+ * League matches only: the final would give two teams' players an extra match.
  */
 export function computePlayerStats(matches: Match[]): PlayerStats[] {
   const stats = new Map<string, PlayerStats>();

@@ -113,9 +113,8 @@ const matches = [
   fixture("match-1", 1, "Match 1", "team-a", "team-b"),
   fixture("match-2", 2, "Match 2", "team-b", "team-c"),
   fixture("match-3", 3, "Match 3", "team-c", "team-a"),
-  // Playoffs: 2nd v 3rd in the Semi-final; 1st goes straight to the Final. Teams fill in automatically.
-  fixture("semi", 4, "Semi-final", null, null, { stage: "semi", homePlaceholder: "2nd", awayPlaceholder: "3rd" }),
-  fixture("final", 5, "Final", null, null, { stage: "final", homePlaceholder: "1st", awayPlaceholder: "Semi-final winner" }),
+  // The top two in the points table play the Final. Teams fill in automatically.
+  fixture("final", 4, "Final", null, null, { stage: "final", homePlaceholder: "1st", awayPlaceholder: "2nd" }),
 ];
 
 async function main() {

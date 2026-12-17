@@ -7,7 +7,7 @@ import { sideName, sideScore, sideTeam, STATUS_LABEL } from "@/lib/match-helpers
 import { cn } from "@/lib/utils";
 import type { Match, Team } from "@/types";
 
-const STAGE: Record<Match["stage"], string> = { league: "League", semi: "Semi-final", final: "Final" };
+const STAGE: Record<Match["stage"], string> = { league: "League", final: "Final" };
 
 /** Matches with scores and a clear next action for the scorer. */
 export function MatchAdminList({ matches, teams }: { matches: Match[]; teams: Team[] }) {

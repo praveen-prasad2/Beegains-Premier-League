@@ -6,7 +6,7 @@ export default async function AdminFixturesPage() {
   const [matches, teams] = await Promise.all([getMatches(), getTeams()]);
   return (
     <div>
-      <PageHeader title="Fixtures" description="Dates, venues, teams and overs for every match. Playoff teams fill in by themselves from the points table." />
+      <PageHeader title="Fixtures" description="Dates, venues, teams and overs for every match. The Final teams fill in by themselves from the points table." />
       <FixturesManager matches={matches} teams={teams} />
     </div>
   );

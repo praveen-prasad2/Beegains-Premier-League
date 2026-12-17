@@ -4,8 +4,8 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Table, Td, Th } from "@/components/ui/table";
 import { formatNrr, type PointsRow } from "@/lib/points";
 
-/** Playoff spot by table position: 1st straight to the Final, 2nd and 3rd to the Semi-final. */
-const QUALIFY = ["Final", "Semi-final", "Semi-final"];
+/** Playoff spot by table position: the top two play the Final. */
+const QUALIFY = ["Final", "Final"];
 
 export function PointsTableView({ rows, caption }: { rows: PointsRow[]; caption?: string }) {
   if (rows.length === 0) return <EmptyState>No teams yet.</EmptyState>;

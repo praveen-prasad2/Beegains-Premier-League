@@ -298,7 +298,7 @@ export function ScoringConsole({ initial, teams, players }: { initial: Match; te
           {!teamsSet ? (
             <Step title="Teams not set">
               <p className="text-mist">
-                This fixture doesn&apos;t have both teams yet. Playoff teams fill in automatically when the earlier matches have results, or set
+                This fixture doesn&apos;t have both teams yet. The Final teams fill in automatically when every league match has a result, or set
                 them in <strong className="text-white">Admin → Fixtures</strong>.
               </p>
             </Step>

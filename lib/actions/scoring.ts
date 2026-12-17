@@ -50,7 +50,7 @@ async function updateMatch(id: string, change: (m: Match) => Partial<Omit<Match,
   return saved;
 }
 
-/** Fill the Semi-final and Final teams from the points table and the semi result. */
+/** Fill the Final with the top two teams in the points table. */
 async function syncKnockouts() {
   await withTransaction(async (session, d) => {
     const matches = d.collection<Doc>(COLLECTIONS.matches);

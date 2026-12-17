@@ -151,11 +151,11 @@ describe("MVP ratings", () => {
     expect(matchAwards(m("t2"))[0]).toMatchObject({ key: "mvp", teamId: "t2" });
   });
 
-  it("season stats count league matches only, not the semi-final or final", () => {
+  it("season stats count league matches only, not the final", () => {
     const m = (stage: Match["stage"]) =>
       ({ stage, status: "live", oversPerInnings: 6, result: null, innings: [inn([ball({ runs: 4 })])] }) as unknown as Match;
-    expect(computePlayerStats([m("semi"), m("final")])).toEqual([]);
-    const stats = computePlayerStats([m("league"), m("semi"), m("final")]);
+    expect(computePlayerStats([m("final")])).toEqual([]);
+    const stats = computePlayerStats([m("league"), m("final")]);
     expect(stats.find((s) => s.name === "A")).toMatchObject({ matches: 1, runs: 4 });
   });
 

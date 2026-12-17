@@ -3,7 +3,7 @@
  *
  *   npm run demo         copy the live teams, players and auction into the demo
  *                        database, then play every match ball by ball
- *                        (league, Semi-final, Final)
+ *                        (league, then the Final)
  *   npm run demo:clear   the same fresh copy, with every match back to "upcoming"
  *   npm run demo:site    run the site on the demo database (port 3001)
  *
@@ -85,14 +85,12 @@ async function main() {
       throw new Error(`Could not play ${m.label} with all four awards.`);
     };
 
-    // League first, then fill and play the playoffs in order.
+    // League first, then fill and play the Final.
     all = all.map((m) => (m.stage === "league" && m.homeTeamId && m.awayTeamId ? playMatch(m) : m));
-    for (const stage of ["semi", "final"] as const) {
-      for (const u of resolveKnockouts(teams, all)) {
-        all = all.map((m) => (m.id === u.id ? { ...m, homeTeamId: u.homeTeamId, awayTeamId: u.awayTeamId } : m));
-      }
-      all = all.map((m) => (m.stage === stage && m.homeTeamId && m.awayTeamId ? playMatch(m) : m));
+    for (const u of resolveKnockouts(teams, all)) {
+      all = all.map((m) => (m.id === u.id ? { ...m, homeTeamId: u.homeTeamId, awayTeamId: u.awayTeamId } : m));
     }
+    all = all.map((m) => (m.stage === "final" && m.homeTeamId && m.awayTeamId ? playMatch(m) : m));
   }
 
   for (const m of all) {
