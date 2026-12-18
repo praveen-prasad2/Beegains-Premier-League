@@ -366,7 +366,7 @@ function blank(name: string): PlayerStats {
 
 /**
  * Season stats for every player who has appeared in a started match, best rating first.
- * League matches only: the final would give two teams' players an extra match.
+ * Every match counts, the Final included.
  */
 export function computePlayerStats(matches: Match[]): PlayerStats[] {
   const stats = new Map<string, PlayerStats>();
@@ -377,7 +377,7 @@ export function computePlayerStats(matches: Match[]): PlayerStats[] {
   };
 
   for (const match of matches) {
-    if (match.stage !== "league" || match.innings.length === 0) continue;
+    if (match.innings.length === 0) continue;
     const played = new Set<string>();
 
     for (const inn of match.innings) {

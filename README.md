@@ -136,7 +136,7 @@ The match stores only the raw ball events. Scorecards, the ball-by-ball feed, th
 
 **Playoffs:** there is no semi-final. The top two teams in the points table play the Final. The teams fill in automatically when the last league match is completed (or marked no result). A Final that has already started is never changed, and the admin can still set teams by hand in **Admin → Fixtures**.
 
-**Player ratings (`/stats`):** MVP rating = Batting + Bowling + Fielding + Match impact, worked out from every completed and live match (`lib/ratings.ts`, which documents every value). One point is worth about 10 runs.
+**Player ratings (`/stats`):** MVP rating = Batting + Bowling + Fielding + Match impact, worked out from every completed and live match, the Final included (`lib/ratings.ts`, which documents every value). One point is worth about 10 runs.
 
 - Batting: 1 per 10 runs, plus strike rate against the team's rate, share of the team total, and runs made under pressure.
 - Bowling: each wicket is worth a value based on the batter's position and runs made, plus multiple wickets, maidens, partnerships broken, and economy against the match's run rate.
